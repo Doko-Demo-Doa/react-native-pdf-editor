@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["app", "examplefs"],
+  "apple": {
+    "moduleName": "ExampleFs"
+  },
+  "android": {
+    "namespace": ["app", "examplefs"],
+    "cxxLibName": "ExampleFs"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

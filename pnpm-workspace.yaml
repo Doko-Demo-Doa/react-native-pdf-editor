@@ -1,6 +1,7 @@
 packages:
   - 'packages/*'
   - 'apps/*'
+  - 'apps/example-nitro-ui/Modules/*'
 
 catalog:
   react: 19.3.0

@@ -1,4 +1,4 @@
-import type { DigestAlgorithm } from '../specs/PdfSigningSession.nitro';
+import type { DigestAlgorithm } from '../types';
 import type { Signer } from './signer';
 
 import {
@@ -27,11 +27,7 @@ export interface CreateSignerOptions {
 
   /**
    * Signs a payload with the private key and returns the raw signature,
-   * base64-encoded. This package intentionally does not bundle a crypto
-   * dependency — back this with whatever your key is actually held by:
-   * OpenSSL/`react-native-quick-crypto` for an in-memory key, a PKCS#11
-   * `C_Sign`, YubiKit PIV's `rawSignOrDecrypt`, a GoTrust/HSM/cloud KMS
-   * raw-sign primitive, or similar.
+   * base64-encoded.
    *
    * For `keyAlgorithm: 'RSA'`, `payloadBase64` is already `DigestInfo`-wrapped
    * before this is called. For `'EC'`, it's the raw digest.
@@ -63,25 +59,7 @@ function wrapDigestInfo(
 /**
  * Builds a `Signer` around a raw sign/decrypt primitive — the private key
  * never needs to leave wherever it's held (in-memory, PKCS#11, YubiKey PIV,
- * GoTrust, an HSM, a cloud KMS, ...). `signPdf`/`PdfSigningSession` only
- * ever see the `Signer` interface, not which of these backs it.
- *
- * @example
- * ```ts
- * // in-memory dev key
- * const signer = createSigner({
- *   keyAlgorithm: 'RSA',
- *   certificateChain: [devCertBase64Der],
- *   rawSign: (payloadBase64) => mySign(payloadBase64),
- * });
- *
- * // hardware-backed key (illustrative — wraps a real SDK's own async calls)
- * const signer = createSigner({
- *   keyAlgorithm: 'RSA',
- *   certificateChain: () => getCertificate(deviceHandle, slot).then((c) => [c]),
- *   rawSign: (payloadBase64) => rawSignOrDecrypt(deviceHandle, slot, keyType, payloadBase64),
- * });
- * ```
+ * GoTrust, an HSM, a cloud KMS, ...).
  */
 export function createSigner(options: CreateSignerOptions): Signer {
   return {

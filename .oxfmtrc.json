@@ -13,7 +13,11 @@
     "apps/example-rn/dist/",
     "apps/example-rn/ios/",
     "apps/example-rn/android/",
-    "apps/example-rn/uniwind-types.d.ts"
+    "apps/example-rn/uniwind-types.d.ts",
+    "apps/example-nitro-ui/.nitro/",
+    "apps/example-nitro-ui/.agents/",
+    "apps/example-nitro-ui/ios/",
+    "apps/example-nitro-ui/android/"
   ],
   "sortImports": {
     "groups": [

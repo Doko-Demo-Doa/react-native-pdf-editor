@@ -1,8 +1,4 @@
-import type {
-  PdfPageBitmap,
-  RenderPageOptions,
-  WriteBitmapToImageOptions,
-} from './specs/PdfRendering.nitro';
+import { createPdfRendererApi } from '@doko/pdf-editor-core';
 
 import { PdfEditorFactory } from './PdfEditorFactory';
 
@@ -14,30 +10,6 @@ export type {
 } from './specs/PdfRendering.nitro';
 
 /**
- * Rasterizes a page from a PDF file to an RGBA8888 bitmap. PoDoFo doesn't
- * rasterize PDFs — this uses Core Graphics (iOS) /
- * `android.graphics.pdf.PdfRenderer` (Android) directly against the file at
- * `options.path`, not the in-memory `PdfDocument`/`PdfPage` object model —
- * `save()` first if you have unsaved edits you want reflected.
- */
-function renderPageToBitmap(
-  options: RenderPageOptions
-): Promise<PdfPageBitmap> {
-  return PdfEditorFactory.renderPageToBitmap(options);
-}
-
-function writeBitmapToImage(
-  bitmap: PdfPageBitmap,
-  options: WriteBitmapToImageOptions
-): Promise<void> {
-  return PdfEditorFactory.writeBitmapToImage(
-    bitmap,
-    options.outputPath,
-    options.format
-  );
-}
-
-/**
  * Renders saved PDF files to bitmap data.
  *
  * `PdfRenderer` operates on files on disk, not in-memory document or page
@@ -46,9 +18,4 @@ function writeBitmapToImage(
  *
  * @see {@linkcode PdfRenderer.renderPageToBitmap}
  */
-export const PdfRenderer = {
-  /** Rasterizes a PDF page to an RGBA8888 bitmap. */
-  renderPageToBitmap,
-  /** Encodes an RGBA8888 bitmap to an image file. */
-  writeBitmapToImage,
-};
+export const PdfRenderer = createPdfRendererApi(PdfEditorFactory);

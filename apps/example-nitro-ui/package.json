@@ -1,0 +1,23 @@
+{
+  "name": "example-nitro-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:native": "react-nitro prepare",
+    "start": "react-nitro start",
+    "ios": "react-nitro ios",
+    "android": "react-nitro android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@doko/nitro-ui-pdf-editor": "workspace:*",
+    "app-examplefs": "workspace:*",
+    "react": "catalog:",
+    "react-nitro-cli": "0.0.1-alpha.17",
+    "react-nitro-renderer": "0.0.1-alpha.17"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

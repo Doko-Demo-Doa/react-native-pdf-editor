@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "example": "pnpm --filter example-rn",
+    "example:nitro-ui": "pnpm --filter example-nitro-ui",
     "build": "turbo run build",
     "nitrogen": "turbo run nitrogen",
     "typecheck": "turbo run typecheck",

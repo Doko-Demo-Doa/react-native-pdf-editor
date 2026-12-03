@@ -68,6 +68,9 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
+  "dependencies": {
+    "@doko/pdf-editor-core": "workspace:*"
+  },
   "devDependencies": {
     "@types/react": "catalog:",
     "@vitest/coverage-v8": "^5.0.5",

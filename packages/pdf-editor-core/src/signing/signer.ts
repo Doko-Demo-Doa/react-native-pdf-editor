@@ -1,9 +1,6 @@
-import type { DigestAlgorithm } from '../specs/PdfSigningSession.nitro';
+import type { DigestAlgorithm, PadesConformanceLevel } from '../types';
 
-export type {
-  DigestAlgorithm,
-  PadesConformanceLevel,
-} from '../specs/PdfSigningSession.nitro';
+export type { DigestAlgorithm, PadesConformanceLevel };
 
 /**
  * OIDs for the digest algorithms `PdfSigningSession` supports — useful if
@@ -25,16 +22,6 @@ export const DIGEST_ALGORITHM_OIDS: Record<DigestAlgorithm, string> = {
  * RSA `rawSignOrDecrypt`-style primitive (e.g. a YubiKey/HSM PIV signer).
  * Not needed for ECDSA keys, which sign the raw digest directly with no
  * ASN.1 wrapping.
- *
- * @example
- * ```ts
- * function toDigestInfoBase64(digestBase64: string, algorithm: DigestAlgorithm): string {
- *   const prefix = RSA_PKCS1_DIGEST_INFO_PREFIX_HEX[algorithm];
- *   const prefixBytes = hexToBytes(prefix); // bring your own hex/base64 helpers
- *   const digestBytes = base64ToBytes(digestBase64);
- *   return bytesToBase64(new Uint8Array([...prefixBytes, ...digestBytes]));
- * }
- * ```
  */
 export const RSA_PKCS1_DIGEST_INFO_PREFIX_HEX: Record<DigestAlgorithm, string> =
   {
@@ -51,9 +38,7 @@ export const RSA_PKCS1_DIGEST_INFO_PREFIX_HEX: Record<DigestAlgorithm, string> =
  * these it's talking to.
  *
  * Every byte payload here is base64 — matching `PdfSigningSession`'s own
- * wire format (which, in turn, is what `PdfRemoteSignDocumentSession`
- * actually expects: confirmed by reading the fork's C++ source, everything
- * is base64 DER/base64 hash/base64 signature, never PEM, never raw bytes).
+ * wire format.
  */
 export interface Signer {
   /**

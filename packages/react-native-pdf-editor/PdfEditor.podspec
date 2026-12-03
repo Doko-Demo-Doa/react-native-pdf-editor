@@ -2,9 +2,9 @@ require "json"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
-podofo_version = "0.1.1"
+podofo_version = "0.1.3"
 podofo_url     = "https://github.com/Doko-Demo-Doa/podofo/releases/download/v#{podofo_version}/PoDoFo-#{podofo_version}.xcframework.zip"
-podofo_sha256  = "5415cc05355d60d4d7e05a45f8d76f20cd124704a10075678e6962c6c4ec16f5"
+podofo_sha256  = "ae423da429700be8b1d63004542f8aa029102c55b18e4776d13f1674a09e9129"
 podofo_dir     = "ios/Frameworks"
 
 Pod::Spec.new do |s|
@@ -32,13 +32,6 @@ Pod::Spec.new do |s|
       echo "#{podofo_sha256}  #{podofo_dir}/PoDoFo.xcframework.zip" | shasum -a 256 -c -
       unzip -o -q "#{podofo_dir}/PoDoFo.xcframework.zip" -d "#{podofo_dir}"
       rm "#{podofo_dir}/PoDoFo.xcframework.zip"
-      # The published xcframework's static libraries are named "PoDoFo.a",
-      # but Xcode links vendored static-library xcframeworks via `-lPoDoFo`,
-      # which only resolves a "lib"-prefixed file. Rename each slice's
-      # binary and update Info.plist to match, or the linker fails with
-      # "library 'PoDoFo' not found".
-      find "#{podofo_dir}/PoDoFo.xcframework" -name "PoDoFo.a" -exec sh -c 'mv "$1" "$(dirname "$1")/libPoDoFo.a"' _ {} \\;
-      sed -i '' 's/PoDoFo\\.a/libPoDoFo.a/g' "#{podofo_dir}/PoDoFo.xcframework/Info.plist"
     fi
   CMD
 
