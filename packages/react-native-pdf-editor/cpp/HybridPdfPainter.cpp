@@ -6,10 +6,11 @@ namespace margelo::nitro::pdfeditor {
 
 using namespace PoDoFo;
 
-void HybridPdfPainter::setFont(const std::shared_ptr<HybridPdfFontSpec>& font,
+void HybridPdfPainter::setFont(const HybridPdfFontSpecCxx& font,
                                double fontSize) {
   std::lock_guard<std::mutex> lock(*_mutex);
-  auto* nativeFont = static_cast<HybridPdfFont&>(*font).getNativeFont();
+  auto* nativeFont =
+      dynamic_cast<HybridPdfFont&>(*font.getNativeObject()).getNativeFont();
   _painter->TextState.SetFont(*nativeFont, fontSize);
 }
 
@@ -18,11 +19,12 @@ void HybridPdfPainter::drawText(const std::string& text, double x, double y) {
   _painter->DrawText(text, x, y);
 }
 
-void HybridPdfPainter::drawImage(
-    const std::shared_ptr<HybridPdfImageSpec>& image, double x, double y,
-    std::optional<double> scaleX, std::optional<double> scaleY) {
+void HybridPdfPainter::drawImage(const HybridPdfImageSpecCxx& image, double x,
+                                 double y, const std::optional<double>& scaleX,
+                                 const std::optional<double>& scaleY) {
   std::lock_guard<std::mutex> lock(*_mutex);
-  auto* nativeImage = static_cast<HybridPdfImage&>(*image).getNativeImage();
+  auto* nativeImage =
+      dynamic_cast<HybridPdfImage&>(*image.getNativeObject()).getNativeImage();
   _painter->DrawImage(*nativeImage, x, y, scaleX.value_or(1.0),
                       scaleY.value_or(1.0));
 }

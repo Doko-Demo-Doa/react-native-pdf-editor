@@ -26,6 +26,7 @@
     "cpp",
     "nitrogen",
     "nitro.json",
+    "Package.swift",
     "*.podspec",
     "react-native.config.js",
     "!ios/build",
@@ -42,6 +43,9 @@
   ],
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
   "exports": {
     ".": {
       "react-native-pdf-editor-source": "./src/index.tsx",
@@ -61,8 +65,8 @@
   },
   "scripts": {
     "clean": "del-cli lib nitrogen",
-    "build": "bob build",
-    "prepare": "bob build",
+    "build": "nitrogen && bob build",
+    "prepare": "nitrogen && bob build",
     "nitrogen": "nitrogen",
     "typecheck": "tsc -p tsconfig.build.json",
     "test": "vitest run",
@@ -87,7 +91,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "react-native-nitro-modules": "^0.36.1"
+    "react-native-nitro-modules": ">=1.0.0-alpha.0"
   },
   "codegenConfig": {
     "name": "PdfEditorSpec",
@@ -113,16 +117,10 @@
     "output": "lib",
     "targets": [
       [
-        "custom",
-        {
-          "script": "nitrogen",
-          "clean": "nitrogen/"
-        }
-      ],
-      [
         "module",
         {
-          "esm": true
+          "esm": false,
+          "configFile": true
         }
       ],
       [

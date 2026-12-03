@@ -23,6 +23,10 @@ import kotlin.math.ceil
  */
 @DoNotStrip
 class PdfEditor : HybridPdfEditorSpec() {
+  companion object : HybridPdfEditorSpec.Companion {
+    override fun constructor() = PdfEditor()
+  }
+
   override fun createDocument(): HybridPdfDocumentSpec {
     return HybridPdfDocument(PodofoDocument.createNew())
   }

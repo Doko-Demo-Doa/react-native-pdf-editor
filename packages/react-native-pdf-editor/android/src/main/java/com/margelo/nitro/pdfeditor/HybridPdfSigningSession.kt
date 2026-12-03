@@ -45,6 +45,8 @@ private fun urlDecode(value: String): String {
 @DoNotStrip
 class HybridPdfSigningSession(private val native: PodofoSigningWrapper) :
   HybridPdfSigningSessionSpec() {
+  companion object : HybridPdfSigningSessionSpec.Companion
+
   override fun beginSigning(): Promise<String> {
     // beginSigning() is the one method in this API whose return value is
     // URL-encoded — see urlDecode()'s comment for why.

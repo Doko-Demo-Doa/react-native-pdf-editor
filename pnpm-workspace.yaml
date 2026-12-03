@@ -10,8 +10,8 @@ catalog:
   react-native: 0.88.1
   '@react-native/babel-preset': 0.88.1
   '@react-native/eslint-plugin': 0.88.1
-  react-native-nitro-modules: ^0.37.1
-  nitrogen: ^0.37.1
+  react-native-nitro-modules: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+  nitrogen: 1.0.0-alpha.nightly.137.gd4793c40b8b8
   react-native-builder-bob: ^0.44.1
   typescript: ^7.0.2
   nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8

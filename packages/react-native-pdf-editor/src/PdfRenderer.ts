@@ -7,7 +7,7 @@ export type {
   PdfPageBitmap,
   RenderPageOptions,
   WriteBitmapToImageOptions,
-} from './specs/PdfRendering.nitro';
+} from './specs/PdfRendering';
 
 /**
  * Renders saved PDF files to bitmap data.

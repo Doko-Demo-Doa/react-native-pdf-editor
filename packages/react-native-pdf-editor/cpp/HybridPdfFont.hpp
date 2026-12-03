@@ -1,7 +1,7 @@
 #pragma once
 
 #include <podofo/podofo.h>
-#include "HybridPdfFontSpec.hpp"
+#include <PdfEditor/HybridPdfFontSpec.hpp>
 
 namespace margelo::nitro::pdfeditor {
 
@@ -13,7 +13,7 @@ namespace margelo::nitro::pdfeditor {
 class HybridPdfFont : public HybridPdfFontSpec {
  public:
   explicit HybridPdfFont(PoDoFo::PdfFont* font)
-      : HybridObject(TAG), _font(font) {}
+      : _font(font) {}
 
   PoDoFo::PdfFont* getNativeFont() const { return _font; }
 

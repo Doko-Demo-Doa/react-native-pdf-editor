@@ -7,6 +7,8 @@ import com.podofo.android.PdfPainter as PodofoPainter
 /** [lock] is the same one shared by the owning HybridPdfDocument — see its class doc for why. */
 @DoNotStrip
 class HybridPdfPainter(page: PodofoPage, private val lock: Any) : HybridPdfPainterSpec() {
+  companion object : HybridPdfPainterSpec.Companion
+
   private val native = synchronized(lock) { PodofoPainter(page) }
 
   override fun setFont(font: HybridPdfFontSpec, fontSize: Double) {

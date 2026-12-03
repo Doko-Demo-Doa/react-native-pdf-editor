@@ -41,7 +41,7 @@ std::optional<ValidationData> toValidationData(
 
 }  // namespace
 
-std::shared_ptr<Promise<std::string>> HybridPdfSigningSession::beginSigning() {
+Promise<std::string> HybridPdfSigningSession::beginSigning() {
   auto self = shared_from_this();
   return Promise<std::string>::async([this, self]() -> std::string {
     // beginSigning() is the one method in this API whose return value is
@@ -50,7 +50,7 @@ std::shared_ptr<Promise<std::string>> HybridPdfSigningSession::beginSigning() {
   });
 }
 
-std::shared_ptr<Promise<void>> HybridPdfSigningSession::finishSigning(
+Promise<void> HybridPdfSigningSession::finishSigning(
     const std::string& signatureBase64,
     const std::optional<std::string>& timestampTokenBase64,
     const std::optional<std::vector<std::string>>& certificates,
@@ -66,7 +66,7 @@ std::shared_ptr<Promise<void>> HybridPdfSigningSession::finishSigning(
       });
 }
 
-std::shared_ptr<Promise<std::string>>
+Promise<std::string>
 HybridPdfSigningSession::beginSigningLTA() {
   auto self = shared_from_this();
   return Promise<std::string>::async([this, self]() -> std::string {
@@ -76,7 +76,7 @@ HybridPdfSigningSession::beginSigningLTA() {
   });
 }
 
-std::shared_ptr<Promise<void>> HybridPdfSigningSession::finishSigningLTA(
+Promise<void> HybridPdfSigningSession::finishSigningLTA(
     const std::string& timestampTokenBase64,
     const std::optional<std::vector<std::string>>& certificates,
     const std::optional<std::vector<std::string>>& crls,

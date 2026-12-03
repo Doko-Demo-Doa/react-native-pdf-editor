@@ -84,3 +84,7 @@ nitrogen/
 coverage/
 
 .pnpm-store/
+
+# SwiftPM
+.build/
+.swiftpm/

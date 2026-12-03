@@ -45,6 +45,8 @@ internal fun String.toNitroAnnotationType(): PdfAnnotationType =
 @DoNotStrip
 class HybridPdfAnnotation(private val native: PodofoAnnotation, private val lock: Any) :
   HybridPdfAnnotationSpec() {
+  companion object : HybridPdfAnnotationSpec.Companion
+
   override val annotationType: PdfAnnotationType
     get() = synchronized(lock) { native.annotationType.toNitroAnnotationType() }
 

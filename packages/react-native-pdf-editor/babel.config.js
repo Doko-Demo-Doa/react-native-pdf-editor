@@ -3,6 +3,7 @@ module.exports = {
     {
       exclude: /\/node_modules\//,
       presets: ['module:react-native-builder-bob/babel-preset'],
+      plugins: [['@babel/plugin-syntax-decorators', { version: '2023-11' }]],
     },
     {
       include: /\/node_modules\//,

@@ -3,7 +3,7 @@
 #include <podofo/podofo.h>
 #include <memory>
 #include <mutex>
-#include "HybridPdfPageSpec.hpp"
+#include <PdfEditor/HybridPdfPageSpec.hpp>
 
 namespace margelo::nitro::pdfeditor {
 
@@ -22,8 +22,7 @@ class HybridPdfPage : public HybridPdfPageSpec {
  public:
   HybridPdfPage(std::shared_ptr<PoDoFo::PdfMemDocument> doc,
                 std::shared_ptr<std::mutex> mutex, PoDoFo::PdfPage* page)
-      : HybridObject(TAG),
-        _doc(std::move(doc)),
+      : _doc(std::move(doc)),
         _mutex(std::move(mutex)),
         _page(page) {}
 
@@ -39,11 +38,11 @@ class HybridPdfPage : public HybridPdfPageSpec {
   void setCropBox(double x, double y, double width, double height) override;
   bool moveTo(double newIndex) override;
 
-  std::shared_ptr<HybridPdfPainterSpec> createPainter() override;
+  HybridPdfPainterSpecCxx createPainter() override;
   double getAnnotationCount() override;
-  std::shared_ptr<HybridPdfAnnotationSpec> getAnnotationAt(
+  HybridPdfAnnotationSpecCxx getAnnotationAt(
       double index) override;
-  std::shared_ptr<HybridPdfAnnotationSpec> createAnnotation(
+  HybridPdfAnnotationSpecCxx createAnnotation(
       PdfAnnotationType annotationType, double x, double y, double width,
       double height) override;
   std::vector<PdfTextEntry> extractText(

@@ -96,6 +96,8 @@ private fun PodofoDocument.callEncryptionMethod(name: String): Any {
  */
 @DoNotStrip
 class HybridPdfDocument(private val native: PodofoDocument) : HybridPdfDocumentSpec() {
+  companion object : HybridPdfDocumentSpec.Companion
+
   private val lock = Any()
 
   override val pageCount: Double

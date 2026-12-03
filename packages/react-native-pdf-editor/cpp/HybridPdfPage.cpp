@@ -63,9 +63,9 @@ bool HybridPdfPage::moveTo(double newIndex) {
   return _page->MoveTo(static_cast<unsigned>(newIndex));
 }
 
-std::shared_ptr<HybridPdfPainterSpec> HybridPdfPage::createPainter() {
+HybridPdfPainterSpecCxx HybridPdfPage::createPainter() {
   std::lock_guard<std::mutex> lock(*_mutex);
-  return std::make_shared<HybridPdfPainter>(_doc, _mutex, _page);
+  return HybridPdfPainterSpecCxx::fromNative(std::make_shared<HybridPdfPainter>(_doc, _mutex, _page));
 }
 
 double HybridPdfPage::getAnnotationCount() {
@@ -73,21 +73,21 @@ double HybridPdfPage::getAnnotationCount() {
   return static_cast<double>(_page->GetAnnotations().GetCount());
 }
 
-std::shared_ptr<HybridPdfAnnotationSpec> HybridPdfPage::getAnnotationAt(
+HybridPdfAnnotationSpecCxx HybridPdfPage::getAnnotationAt(
     double index) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& annotation =
       _page->GetAnnotations().GetAnnotAt(static_cast<unsigned>(index));
-  return std::make_shared<HybridPdfAnnotation>(_doc, _mutex, &annotation);
+  return HybridPdfAnnotationSpecCxx::fromNative(std::make_shared<HybridPdfAnnotation>(_doc, _mutex, &annotation));
 }
 
-std::shared_ptr<HybridPdfAnnotationSpec> HybridPdfPage::createAnnotation(
+HybridPdfAnnotationSpecCxx HybridPdfPage::createAnnotation(
     PdfAnnotationType annotationType, double x, double y, double width,
     double height) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& annotation = _page->GetAnnotations().CreateAnnot(
       toPodofoAnnotationType(annotationType), Rect(x, y, width, height));
-  return std::make_shared<HybridPdfAnnotation>(_doc, _mutex, &annotation);
+  return HybridPdfAnnotationSpecCxx::fromNative(std::make_shared<HybridPdfAnnotation>(_doc, _mutex, &annotation));
 }
 
 std::vector<PdfTextEntry> HybridPdfPage::extractText(

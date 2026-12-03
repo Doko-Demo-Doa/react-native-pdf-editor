@@ -11,6 +11,7 @@ module.exports = function (api) {
     {
       presets: ['babel-preset-expo'],
       plugins: [
+        ['@babel/plugin-syntax-decorators', { version: '2023-11' }],
         'react-native-worklets/plugin', // must be last
       ],
     },
