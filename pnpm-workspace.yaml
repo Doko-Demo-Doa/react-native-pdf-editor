@@ -16,23 +16,23 @@ minimumReleaseAgeExclude:
   - uuid@11.1.1
   - '@doko/react-native-yubikit'
   - expo-glass-effect@57.0.3
-  - '@expo/cli@57.0.24'
+  - '@expo/cli@57.0.24 || 58.1.23'
   - '@expo/fingerprint@0.20.13'
   - '@expo/prebuild-config@57.0.16'
   - expo-asset@57.0.17
   - expo-constants@57.0.18
-  - expo-file-system@57.0.7
+  - expo-file-system@57.0.7 || 58.0.16
   - expo-font@57.0.4
   - expo-keep-awake@57.0.2
   - expo-modules-autolinking@57.0.13
-  - expo-modules-core@57.0.18
-  - expo@57.0.22
-  - '@expo/ui@57.0.18'
+  - expo-modules-core@57.0.18 || 58.2.1
+  - expo@57.0.22 || 58.1.1
+  - '@expo/ui@57.0.18 || 58.1.0'
   - expo-document-picker@57.0.2
   - expo-image-picker@57.0.17
   - expo-linking@57.0.10
   - expo-local-authentication@57.0.3
-  - expo-router@57.0.21
+  - expo-router@57.0.21 || 58.0.34
   - expo-secure-store@57.0.4
   - expo-sharing@57.0.19
   - expo-symbols@57.0.3
@@ -41,5 +41,11 @@ minimumReleaseAgeExclude:
   - expo-json-utils@57.0.2
   - expo-manifests@57.0.2
   - expo-updates-interface@57.0.2
+  - '@expo/metro-config@58.0.25'
+  - '@expo/metro-file-map@58.0.8'
+  - '@expo/router-server@58.0.25'
+  - babel-preset-expo@58.0.28
+  - expo-server@58.1.1
+  - '@expo/metro-runtime@58.0.18'
 patchedDependencies:
   '@expo/metro-config': patches/@expo__metro-config.patch
