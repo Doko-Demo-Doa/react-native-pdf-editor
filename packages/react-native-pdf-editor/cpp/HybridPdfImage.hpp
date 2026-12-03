@@ -1,7 +1,7 @@
 #pragma once
 
 #include <podofo/podofo.h>
-#include <PdfEditor/HybridPdfImageSpec.hpp>
+#include "HybridPdfImageSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -13,7 +13,7 @@ namespace margelo::nitro::pdfeditor {
 class HybridPdfImage : public HybridPdfImageSpec {
  public:
   explicit HybridPdfImage(PoDoFo::PdfImage* image)
-      : _image(image) {}
+      : HybridObject(TAG), _image(image) {}
 
   double getWidth() override;
   double getHeight() override;

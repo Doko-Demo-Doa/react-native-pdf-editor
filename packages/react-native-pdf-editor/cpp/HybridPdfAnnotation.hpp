@@ -3,7 +3,7 @@
 #include <podofo/podofo.h>
 #include <memory>
 #include <mutex>
-#include <PdfEditor/HybridPdfAnnotationSpec.hpp>
+#include "HybridPdfAnnotationSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -21,7 +21,8 @@ class HybridPdfAnnotation : public HybridPdfAnnotationSpec {
   HybridPdfAnnotation(std::shared_ptr<PoDoFo::PdfMemDocument> doc,
                       std::shared_ptr<std::mutex> mutex,
                       PoDoFo::PdfAnnotation* annotation)
-      : _doc(std::move(doc)),
+      : HybridObject(TAG),
+        _doc(std::move(doc)),
         _mutex(std::move(mutex)),
         _annotation(annotation) {}
 

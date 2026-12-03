@@ -150,7 +150,7 @@ PdfSignatureInfo HybridPdfField::getSignatureInfo() {
                           byteRange};
 }
 
-Promise<PdfSignatureVerificationStatus>
+std::shared_ptr<Promise<PdfSignatureVerificationStatus>>
 HybridPdfField::verifySignature(const std::string& documentPath) {
   auto doc = _doc;
   auto mutex = _mutex;

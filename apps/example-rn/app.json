@@ -49,6 +49,7 @@
         {
           "android": {
             "minSdkVersion": 26,
+            "compileSdkVersion": 37,
             "extraProguardRules": "-dontwarn edu.umd.cs.findbugs.annotations.SuppressFBWarnings"
           },
           "ios": {

@@ -6,8 +6,6 @@ import com.podofo.android.PdfPage as PodofoPage
 /** [lock] is the same one shared by the owning HybridPdfDocument — see its class doc for why. */
 @DoNotStrip
 class HybridPdfPage(internal val native: PodofoPage, private val lock: Any) : HybridPdfPageSpec() {
-  companion object : HybridPdfPageSpec.Companion
-
   override val width: Double
     get() = synchronized(lock) { native.width }
 

@@ -31,8 +31,6 @@ private fun PodofoSignature.VerifyStatus.toNitroStatus(): PdfSignatureVerificati
 @DoNotStrip
 class HybridPdfField(private val native: PodofoField, private val lock: Any) :
   HybridPdfFieldSpec() {
-  companion object : HybridPdfFieldSpec.Companion
-
   override val fieldType: PdfFieldType
     get() = synchronized(lock) { native.fieldType.toNitroFieldType() }
 

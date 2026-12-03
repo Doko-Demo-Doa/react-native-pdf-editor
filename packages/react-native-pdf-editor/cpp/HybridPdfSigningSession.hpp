@@ -2,7 +2,7 @@
 
 #include <podofo/podofo.h>
 #include <memory>
-#include <PdfEditor/HybridPdfSigningSessionSpec.hpp>
+#include "HybridPdfSigningSessionSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -23,17 +23,17 @@ class HybridPdfSigningSession : public HybridPdfSigningSessionSpec {
  public:
   explicit HybridPdfSigningSession(
       std::unique_ptr<PoDoFo::PdfRemoteSignDocumentSession> session)
-      : _session(std::move(session)) {}
+      : HybridObject(TAG), _session(std::move(session)) {}
 
-  Promise<std::string> beginSigning() override;
-  Promise<void> finishSigning(
+  std::shared_ptr<Promise<std::string>> beginSigning() override;
+  std::shared_ptr<Promise<void>> finishSigning(
       const std::string& signatureBase64,
       const std::optional<std::string>& timestampTokenBase64,
       const std::optional<std::vector<std::string>>& certificates,
       const std::optional<std::vector<std::string>>& crls,
       const std::optional<std::vector<std::string>>& ocsps) override;
-  Promise<std::string> beginSigningLTA() override;
-  Promise<void> finishSigningLTA(
+  std::shared_ptr<Promise<std::string>> beginSigningLTA() override;
+  std::shared_ptr<Promise<void>> finishSigningLTA(
       const std::string& timestampTokenBase64,
       const std::optional<std::vector<std::string>>& certificates,
       const std::optional<std::vector<std::string>>& crls,

@@ -4,7 +4,7 @@
 #include <memory>
 #include <mutex>
 #include <vector>
-#include <PdfEditor/HybridPdfDocumentSpec.hpp>
+#include "HybridPdfDocumentSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -28,30 +28,30 @@ namespace margelo::nitro::pdfeditor {
 class HybridPdfDocument : public HybridPdfDocumentSpec {
  public:
   explicit HybridPdfDocument(std::shared_ptr<PoDoFo::PdfMemDocument> doc)
-      : _doc(std::move(doc)) {}
+      : HybridObject(TAG), _doc(std::move(doc)) {}
 
   double getPageCount() override;
-  HybridPdfPageSpecCxx getPage(double index) override;
-  HybridPdfPageSpecCxx createPage(double width,
+  std::shared_ptr<HybridPdfPageSpec> getPage(double index) override;
+  std::shared_ptr<HybridPdfPageSpec> createPage(double width,
                                                 double height) override;
-  HybridPdfPageSpecCxx createPageAt(double index, double width,
+  std::shared_ptr<HybridPdfPageSpec> createPageAt(double index, double width,
                                                   double height) override;
   void removePageAt(double index) override;
   void appendPagesFrom(
-      const HybridPdfDocumentSpecCxx& source) override;
-  void appendPageRangeFrom(const HybridPdfDocumentSpecCxx& source,
+      const std::shared_ptr<HybridPdfDocumentSpec>& source) override;
+  void appendPageRangeFrom(const std::shared_ptr<HybridPdfDocumentSpec>& source,
                            double pageIndex, double pageCount) override;
   void insertPageFrom(double atIndex,
-                      const HybridPdfDocumentSpecCxx& source,
+                      const std::shared_ptr<HybridPdfDocumentSpec>& source,
                       double pageIndex) override;
-  HybridPdfFontSpecCxx getStandard14Font(
+  std::shared_ptr<HybridPdfFontSpec> getStandard14Font(
       Standard14FontName name) override;
-  HybridPdfFontSpecCxx loadFont(const std::string& path) override;
-  HybridPdfFontSpecCxx loadFontFromBuffer(
-      const ArrayBuffer& data) override;
-  HybridPdfImageSpecCxx createImageFromBuffer(
-      const ArrayBuffer& data) override;
-  Promise<void> save(const std::string& path) override;
+  std::shared_ptr<HybridPdfFontSpec> loadFont(const std::string& path) override;
+  std::shared_ptr<HybridPdfFontSpec> loadFontFromBuffer(
+      const std::shared_ptr<ArrayBuffer>& data) override;
+  std::shared_ptr<HybridPdfImageSpec> createImageFromBuffer(
+      const std::shared_ptr<ArrayBuffer>& data) override;
+  std::shared_ptr<Promise<void>> save(const std::string& path) override;
 
   std::optional<std::string> getTitle() override;
   void setTitle(const std::optional<std::string>& title) override;
@@ -63,10 +63,10 @@ class HybridPdfDocument : public HybridPdfDocumentSpec {
   void setCreator(const std::optional<std::string>& creator) override;
 
   double getFieldCount() override;
-  HybridPdfFieldSpecCxx getFieldAt(double index) override;
-  HybridPdfFieldSpecCxx createTextBox(
+  std::shared_ptr<HybridPdfFieldSpec> getFieldAt(double index) override;
+  std::shared_ptr<HybridPdfFieldSpec> createTextBox(
       const std::string& name) override;
-  HybridPdfFieldSpecCxx createCheckBox(
+  std::shared_ptr<HybridPdfFieldSpec> createCheckBox(
       const std::string& name) override;
   void setEncrypted(const std::string& userPassword,
                     const std::string& ownerPassword,

@@ -1,13 +1,23 @@
 {
-  "$schema": "https://nitro.margelo.com/nitro.schema.json",
-  "environment": "react-native",
   "cxxNamespace": ["pdfeditor"],
-  "apple": {
-    "moduleName": "PdfEditor"
+  "ios": {
+    "iosModuleName": "PdfEditor"
   },
   "android": {
-    "namespace": ["pdfeditor"],
-    "cxxLibName": "pdfeditor"
+    "androidNamespace": ["pdfeditor"],
+    "androidCxxLibName": "pdfeditor"
   },
-  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+  "autolinking": {
+    "PdfEditor": {
+      "ios": {
+        "language": "c++",
+        "implementationClassName": "HybridPdfEditor"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "PdfEditor"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
 }

@@ -120,25 +120,25 @@ double HybridPdfDocument::getPageCount() {
   return static_cast<double>(_doc->GetPages().GetCount());
 }
 
-HybridPdfPageSpecCxx HybridPdfDocument::getPage(double index) {
+std::shared_ptr<HybridPdfPageSpec> HybridPdfDocument::getPage(double index) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& page = _doc->GetPages().GetPageAt(static_cast<unsigned>(index));
-  return HybridPdfPageSpecCxx::fromNative(std::make_shared<HybridPdfPage>(_doc, _mutex, &page));
+  return std::make_shared<HybridPdfPage>(_doc, _mutex, &page);
 }
 
-HybridPdfPageSpecCxx HybridPdfDocument::createPage(
+std::shared_ptr<HybridPdfPageSpec> HybridPdfDocument::createPage(
     double width, double height) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& page = _doc->GetPages().CreatePage(Rect(0, 0, width, height));
-  return HybridPdfPageSpecCxx::fromNative(std::make_shared<HybridPdfPage>(_doc, _mutex, &page));
+  return std::make_shared<HybridPdfPage>(_doc, _mutex, &page);
 }
 
-HybridPdfPageSpecCxx HybridPdfDocument::createPageAt(
+std::shared_ptr<HybridPdfPageSpec> HybridPdfDocument::createPageAt(
     double index, double width, double height) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& page = _doc->GetPages().CreatePageAt(static_cast<unsigned>(index),
                                              Rect(0, 0, width, height));
-  return HybridPdfPageSpecCxx::fromNative(std::make_shared<HybridPdfPage>(_doc, _mutex, &page));
+  return std::make_shared<HybridPdfPage>(_doc, _mutex, &page);
 }
 
 void HybridPdfDocument::removePageAt(double index) {
@@ -147,8 +147,8 @@ void HybridPdfDocument::removePageAt(double index) {
 }
 
 void HybridPdfDocument::appendPagesFrom(
-    const HybridPdfDocumentSpecCxx& source) {
-  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
+    const std::shared_ptr<HybridPdfDocumentSpec>& source) {
+  auto& src = static_cast<HybridPdfDocument&>(*source);
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }
@@ -161,9 +161,9 @@ void HybridPdfDocument::appendPagesFrom(
 }
 
 void HybridPdfDocument::appendPageRangeFrom(
-    const HybridPdfDocumentSpecCxx& source, double pageIndex,
+    const std::shared_ptr<HybridPdfDocumentSpec>& source, double pageIndex,
     double pageCount) {
-  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
+  auto& src = static_cast<HybridPdfDocument&>(*source);
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }
@@ -174,9 +174,9 @@ void HybridPdfDocument::appendPageRangeFrom(
 }
 
 void HybridPdfDocument::insertPageFrom(
-    double atIndex, const HybridPdfDocumentSpecCxx& source,
+    double atIndex, const std::shared_ptr<HybridPdfDocumentSpec>& source,
     double pageIndex) {
-  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
+  auto& src = static_cast<HybridPdfDocument&>(*source);
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }
@@ -186,7 +186,7 @@ void HybridPdfDocument::insertPageFrom(
                                         static_cast<unsigned>(pageIndex));
 }
 
-HybridPdfFontSpecCxx HybridPdfDocument::getStandard14Font(
+std::shared_ptr<HybridPdfFontSpec> HybridPdfDocument::getStandard14Font(
     Standard14FontName name) {
   std::lock_guard<std::mutex> lock(*_mutex);
   // PdfFontManager (PdfDocument::GetFonts()) owns and caches standard-14
@@ -194,39 +194,39 @@ HybridPdfFontSpecCxx HybridPdfDocument::getStandard14Font(
   // against the podofo repo's own working JNI wrapper implementation,
   // src/wrapper/podofo_jni.cpp, which uses this same call).
   auto& font = _doc->GetFonts().GetStandard14Font(toPodofoStandard14(name));
-  return HybridPdfFontSpecCxx::fromNative(std::make_shared<HybridPdfFont>(&font));
+  return std::make_shared<HybridPdfFont>(&font);
 }
 
-HybridPdfFontSpecCxx HybridPdfDocument::loadFont(
+std::shared_ptr<HybridPdfFontSpec> HybridPdfDocument::loadFont(
     const std::string& path) {
   std::lock_guard<std::mutex> lock(*_mutex);
   // PdfFontManager caches by path and owns the result itself (same as
   // GetStandard14Font above) — repeated calls with the same path are cheap
   // and return the same underlying font.
   auto& font = _doc->GetFonts().GetOrCreateFont(path);
-  return HybridPdfFontSpecCxx::fromNative(std::make_shared<HybridPdfFont>(&font));
+  return std::make_shared<HybridPdfFont>(&font);
 }
 
-HybridPdfFontSpecCxx HybridPdfDocument::loadFontFromBuffer(
-    const ArrayBuffer& data) {
+std::shared_ptr<HybridPdfFontSpec> HybridPdfDocument::loadFontFromBuffer(
+    const std::shared_ptr<ArrayBuffer>& data) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& font = _doc->GetFonts().GetOrCreateFontFromBuffer(
-      bufferview(reinterpret_cast<const char*>(data.data()), data.size()));
-  return HybridPdfFontSpecCxx::fromNative(std::make_shared<HybridPdfFont>(&font));
+      bufferview(reinterpret_cast<const char*>(data->data()), data->size()));
+  return std::make_shared<HybridPdfFont>(&font);
 }
 
-HybridPdfImageSpecCxx HybridPdfDocument::createImageFromBuffer(
-    const ArrayBuffer& data) {
+std::shared_ptr<HybridPdfImageSpec> HybridPdfDocument::createImageFromBuffer(
+    const std::shared_ptr<ArrayBuffer>& data) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto image = _doc->CreateImage();
   image->LoadFromBuffer(
-      bufferview(reinterpret_cast<const char*>(data.data()), data.size()));
+      bufferview(reinterpret_cast<const char*>(data->data()), data->size()));
   PdfImage* rawImage = image.get();
   _images.push_back(std::move(image));
-  return HybridPdfImageSpecCxx::fromNative(std::make_shared<HybridPdfImage>(rawImage));
+  return std::make_shared<HybridPdfImage>(rawImage);
 }
 
-Promise<void> HybridPdfDocument::save(
+std::shared_ptr<Promise<void>> HybridPdfDocument::save(
     const std::string& path) {
   auto doc = _doc;
   auto mutex = _mutex;
@@ -290,28 +290,28 @@ double HybridPdfDocument::getFieldCount() {
   return form == nullptr ? 0 : static_cast<double>(form->GetFieldCount());
 }
 
-HybridPdfFieldSpecCxx HybridPdfDocument::getFieldAt(
+std::shared_ptr<HybridPdfFieldSpec> HybridPdfDocument::getFieldAt(
     double index) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& form = _doc->GetOrCreateAcroForm();
   auto& field = form.GetFieldAt(static_cast<unsigned>(index));
-  return HybridPdfFieldSpecCxx::fromNative(std::make_shared<HybridPdfField>(_doc, _mutex, &field));
+  return std::make_shared<HybridPdfField>(_doc, _mutex, &field);
 }
 
-HybridPdfFieldSpecCxx HybridPdfDocument::createTextBox(
+std::shared_ptr<HybridPdfFieldSpec> HybridPdfDocument::createTextBox(
     const std::string& name) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& form = _doc->GetOrCreateAcroForm();
   auto& field = form.CreateField(name, PoDoFo::PdfFieldType::TextBox);
-  return HybridPdfFieldSpecCxx::fromNative(std::make_shared<HybridPdfField>(_doc, _mutex, &field));
+  return std::make_shared<HybridPdfField>(_doc, _mutex, &field);
 }
 
-HybridPdfFieldSpecCxx HybridPdfDocument::createCheckBox(
+std::shared_ptr<HybridPdfFieldSpec> HybridPdfDocument::createCheckBox(
     const std::string& name) {
   std::lock_guard<std::mutex> lock(*_mutex);
   auto& form = _doc->GetOrCreateAcroForm();
   auto& field = form.CreateField(name, PoDoFo::PdfFieldType::CheckBox);
-  return HybridPdfFieldSpecCxx::fromNative(std::make_shared<HybridPdfField>(_doc, _mutex, &field));
+  return std::make_shared<HybridPdfField>(_doc, _mutex, &field);
 }
 
 void HybridPdfDocument::setEncrypted(

@@ -3,7 +3,7 @@
 #include <podofo/podofo.h>
 #include <memory>
 #include <mutex>
-#include <PdfEditor/HybridPdfFieldSpec.hpp>
+#include "HybridPdfFieldSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -19,7 +19,8 @@ class HybridPdfField : public HybridPdfFieldSpec {
  public:
   HybridPdfField(std::shared_ptr<PoDoFo::PdfMemDocument> doc,
                  std::shared_ptr<std::mutex> mutex, PoDoFo::PdfField* field)
-      : _doc(std::move(doc)),
+      : HybridObject(TAG),
+        _doc(std::move(doc)),
         _mutex(std::move(mutex)),
         _field(field) {}
 
@@ -30,7 +31,7 @@ class HybridPdfField : public HybridPdfFieldSpec {
   bool isChecked() override;
   void setChecked(bool checked) override;
   PdfSignatureInfo getSignatureInfo() override;
-  Promise<PdfSignatureVerificationStatus> verifySignature(
+  std::shared_ptr<Promise<PdfSignatureVerificationStatus>> verifySignature(
       const std::string& documentPath) override;
 
  private:

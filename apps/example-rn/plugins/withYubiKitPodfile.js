@@ -13,6 +13,9 @@ module.exports = function withYubiKitPodfile(config) {
         cfg.modRequest.platformProjectRoot,
         'Podfile'
       );
+      if (!fs.existsSync(podfilePath)) {
+        return cfg;
+      }
       let contents = fs.readFileSync(podfilePath, 'utf-8');
 
       if (!contents.includes(POD_OVERRIDE)) {

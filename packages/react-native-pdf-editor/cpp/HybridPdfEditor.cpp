@@ -76,13 +76,14 @@ struct HasVisibleImageSignatureSetter<
     : std::true_type {};
 
 static std::optional<PoDoFo::charbuff> toCharbuff(
-    const std::optional<ArrayBuffer>& data) {
-  if (!data.has_value() || data->data() == nullptr) {
+    const std::optional<std::shared_ptr<ArrayBuffer>>& data) {
+  if (!data || !*data) {
     return std::nullopt;
   }
 
   PoDoFo::charbuff buffer;
-  buffer.assign(reinterpret_cast<const char*>(data->data()), data->size());
+  buffer.assign(reinterpret_cast<const char*>((*data)->data()),
+                (*data)->size());
   return buffer;
 }
 
@@ -209,23 +210,23 @@ static void applySignatureOptions(PdfRemoteSignDocumentSession& session,
   }
 }
 
-HybridPdfDocumentSpecCxx HybridPdfEditor::createDocument() {
+std::shared_ptr<HybridPdfDocumentSpec> HybridPdfEditor::createDocument() {
   auto doc = std::make_shared<PdfMemDocument>();
-  return HybridPdfDocumentSpecCxx::fromNative(std::make_shared<HybridPdfDocument>(std::move(doc)));
+  return std::make_shared<HybridPdfDocument>(std::move(doc));
 }
 
-Promise<HybridPdfDocumentSpecCxx>
+std::shared_ptr<Promise<std::shared_ptr<HybridPdfDocumentSpec>>>
 HybridPdfEditor::openDocument(const std::string& path,
                               const std::optional<std::string>& password) {
-  return Promise<HybridPdfDocumentSpecCxx>::async(
-      [path, password]() -> HybridPdfDocumentSpecCxx {
+  return Promise<std::shared_ptr<HybridPdfDocumentSpec>>::async(
+      [path, password]() -> std::shared_ptr<HybridPdfDocumentSpec> {
         auto doc = std::make_shared<PdfMemDocument>();
         doc->Load(path, password.value_or(std::string()));
-        return HybridPdfDocumentSpecCxx::fromNative(std::make_shared<HybridPdfDocument>(std::move(doc)));
+        return std::make_shared<HybridPdfDocument>(std::move(doc));
       });
 }
 
-Promise<bool> HybridPdfEditor::isEncrypted(
+std::shared_ptr<Promise<bool>> HybridPdfEditor::isEncrypted(
     const std::string& path) {
   return Promise<bool>::async([path]() -> bool {
     PdfMemDocument doc;
@@ -248,7 +249,7 @@ Promise<bool> HybridPdfEditor::isEncrypted(
   });
 }
 
-HybridPdfSigningSessionSpecCxx
+std::shared_ptr<HybridPdfSigningSessionSpec>
 HybridPdfEditor::createSigningSession(const PdfSigningSessionOptions& options) {
   auto session = std::make_unique<PdfRemoteSignDocumentSession>(
       toPodofoConformanceLevel(options.conformanceLevel),
@@ -256,7 +257,7 @@ HybridPdfEditor::createSigningSession(const PdfSigningSessionOptions& options) {
       options.outputPath, options.endCertificate, options.certificateChain,
       options.rootCertificate, std::nullopt);
   applySignatureOptions(*session, options);
-  return HybridPdfSigningSessionSpecCxx::fromNative(std::make_shared<HybridPdfSigningSession>(std::move(session)));
+  return std::make_shared<HybridPdfSigningSession>(std::move(session));
 }
 
 namespace {
@@ -285,7 +286,7 @@ using CGImageDestinationPtr =
 
 }  // namespace
 
-Promise<PdfPageBitmap> HybridPdfEditor::renderPageToBitmap(
+std::shared_ptr<Promise<PdfPageBitmap>> HybridPdfEditor::renderPageToBitmap(
     const RenderPageOptions& options) {
   return Promise<PdfPageBitmap>::async([options]() -> PdfPageBitmap {
     double scale = options.scale.value_or(1.0);
@@ -339,7 +340,7 @@ Promise<PdfPageBitmap> HybridPdfEditor::renderPageToBitmap(
 
     CGColorSpacePtr colorSpace(CGColorSpaceCreateDeviceRGB());
     CGContextPtr context(CGBitmapContextCreate(
-        buffer.data(), static_cast<size_t>(width), static_cast<size_t>(height),
+        buffer->data(), static_cast<size_t>(width), static_cast<size_t>(height),
         8, bytesPerRow, colorSpace.get(),
         kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big));
     if (!context) {
@@ -382,7 +383,7 @@ static CFStringRef toImageUniformTypeIdentifier(const std::string& format) {
   throw std::invalid_argument("Unsupported bitmap image format: " + format);
 }
 
-Promise<void> HybridPdfEditor::writeBitmapToImage(
+std::shared_ptr<Promise<void>> HybridPdfEditor::writeBitmapToImage(
     const PdfPageBitmap& bitmap, const std::string& outputPath,
     const std::string& format) {
   if (bitmap.format != "RGBA8888") {
@@ -396,20 +397,19 @@ Promise<void> HybridPdfEditor::writeBitmapToImage(
   if (width == 0 || height == 0 || bytesPerRow < width * 4) {
     throw std::invalid_argument("Bitmap has invalid dimensions");
   }
-  if (bitmap.data.data() == nullptr ||
-      bitmap.data.size() < bytesPerRow * height) {
+  if (bitmap.data == nullptr || bitmap.data->size() < bytesPerRow * height) {
     throw std::invalid_argument("Bitmap data is smaller than its dimensions");
   }
 
   auto data = ArrayBuffer::copy(bitmap.data);
   return Promise<void>::async([data, width, height, bytesPerRow, outputPath,
                                format]() {
-    if (data.data() == nullptr || data.size() < bytesPerRow * height) {
+    if (data == nullptr || data->size() < bytesPerRow * height) {
       throw std::invalid_argument("Bitmap data is smaller than its dimensions");
     }
 
     CGDataProviderPtr provider(CGDataProviderCreateWithData(
-        nullptr, data.data(), data.size(), nullptr));
+        nullptr, data->data(), data->size(), nullptr));
     if (!provider) {
       throw std::runtime_error("Failed to create image data provider");
     }

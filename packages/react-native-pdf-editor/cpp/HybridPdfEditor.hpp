@@ -1,6 +1,6 @@
 #pragma once
 
-#include <PdfEditor/HybridPdfEditorSpec.hpp>
+#include "HybridPdfEditorSpec.hpp"
 
 namespace margelo::nitro::pdfeditor {
 
@@ -11,18 +11,18 @@ namespace margelo::nitro::pdfeditor {
  */
 class HybridPdfEditor : public HybridPdfEditorSpec {
  public:
-  HybridPdfEditor() = default;
+  HybridPdfEditor() : HybridObject(TAG) {}
 
-  HybridPdfDocumentSpecCxx createDocument() override;
-  Promise<HybridPdfDocumentSpecCxx> openDocument(
+  std::shared_ptr<HybridPdfDocumentSpec> createDocument() override;
+  std::shared_ptr<Promise<std::shared_ptr<HybridPdfDocumentSpec>>> openDocument(
       const std::string& path,
       const std::optional<std::string>& password) override;
-  Promise<bool> isEncrypted(const std::string& path) override;
-  HybridPdfSigningSessionSpecCxx createSigningSession(
+  std::shared_ptr<Promise<bool>> isEncrypted(const std::string& path) override;
+  std::shared_ptr<HybridPdfSigningSessionSpec> createSigningSession(
       const PdfSigningSessionOptions& options) override;
-  Promise<PdfPageBitmap> renderPageToBitmap(
+  std::shared_ptr<Promise<PdfPageBitmap>> renderPageToBitmap(
       const RenderPageOptions& options) override;
-  Promise<void> writeBitmapToImage(
+  std::shared_ptr<Promise<void>> writeBitmapToImage(
       const PdfPageBitmap& bitmap, const std::string& outputPath,
       const std::string& format) override;
 };

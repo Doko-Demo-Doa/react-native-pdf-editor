@@ -46,7 +46,6 @@
     "react-hook-form": "^7.91.0",
     "react-native": "catalog:",
     "react-native-gesture-handler": "~3.3.0",
-    "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "catalog:",
     "react-native-quick-base64": "^3.0.1",
     "react-native-quick-crypto": "^1.1.9",

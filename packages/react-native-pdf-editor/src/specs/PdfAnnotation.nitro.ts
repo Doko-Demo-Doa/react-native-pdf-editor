@@ -1,7 +1,6 @@
-import { Android, iOS, type HybridObject } from 'react-native-nitro-modules';
+import type { HybridObject } from 'react-native-nitro-modules';
 
-export * from '#nitro/PdfAnnotation';
-
+/** Matches PoDoFo's own PdfAnnotationType names. */
 export type PdfAnnotationType =
   | 'Unknown'
   | 'Text'
@@ -41,23 +40,26 @@ export interface PdfRect {
   height: number;
 }
 
-@iOS({
-  language: 'c++',
-  implementation: {
-    include: '"HybridPdfAnnotation.hpp"',
-    className: 'HybridPdfAnnotation',
-  },
-})
-@Android({
-  language: 'kotlin',
-  implementation: { className: 'HybridPdfAnnotation' },
-})
-export declare class PdfAnnotation extends HybridObject {
+/**
+ * A single annotation on a {@link PdfPage} (text note, link, highlight,
+ * square, line, etc.) — wraps PoDoFo's PdfAnnotation base class. Only the
+ * base API (position/size, contents, type) is bound so far, not
+ * type-specific behavior (e.g. a Line annotation's endpoints, a Link's
+ * destination).
+ *
+ * Owned by its parent page's annotation collection — no public
+ * constructor, invalid once the owning document is closed.
+ */
+export interface PdfAnnotation extends HybridObject<{
+  ios: 'c++';
+  android: 'kotlin';
+}> {
   readonly annotationType: PdfAnnotationType;
 
   getRect(): PdfRect;
   setRect(x: number, y: number, width: number, height: number): void;
 
+  /** The annotation's text content (e.g. a sticky note's body), if set. */
   getContents(): string | undefined;
   setContents(contents: string | undefined): void;
 }
