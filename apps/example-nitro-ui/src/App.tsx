@@ -24,7 +24,7 @@ export function App() {
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
   const [logs, setLogs] = useState<string[]>([
-    'Tap any demo below to run @doko/nitro-ui-pdf-editor natively.',
+    'Tap any demo below to run nitro-ui-pdf-editor natively.',
   ]);
   const [preview, setPreview] = useState<NitroImage | undefined>(undefined);
   const [previewAspect, setPreviewAspect] = useState<number>(612 / 792);

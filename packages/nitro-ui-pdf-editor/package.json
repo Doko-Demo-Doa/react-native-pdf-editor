@@ -1,5 +1,5 @@
 {
-  "name": "@doko/nitro-ui-pdf-editor",
+  "name": "nitro-ui-pdf-editor",
   "version": "0.7.0",
   "description": "NitroUI PDF editor, powered by PoDoFo with PAdES signing support.",
   "keywords": [

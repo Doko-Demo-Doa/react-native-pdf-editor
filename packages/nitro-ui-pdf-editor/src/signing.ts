@@ -3,7 +3,7 @@ import { createSignPdf } from '@doko/pdf-editor-core/signing';
 import { PdfEditorFactory } from './PdfEditorFactory';
 
 /**
- * Signing-related API — kept on a separate entry point (`@doko/nitro-ui-pdf-editor/signing`)
+ * Signing-related API — kept on a separate entry point (`nitro-ui-pdf-editor/signing`)
  * so apps that only edit/create PDFs don't pull in signing concepts they don't need.
  */
 export type {

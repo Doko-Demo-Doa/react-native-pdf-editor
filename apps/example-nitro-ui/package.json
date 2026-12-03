@@ -12,10 +12,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@doko/nitro-ui-pdf-editor": "workspace:*",
     "app-examplefs": "workspace:*",
     "nitro-ui-cli": "catalog:",
     "nitro-ui-core": "catalog:",
+    "nitro-ui-pdf-editor": "workspace:*",
     "nitro-ui-renderer": "catalog:",
     "react": "catalog:"
   },

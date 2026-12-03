@@ -1,6 +1,6 @@
 /**
  * Framework-agnostic data types and backend interfaces shared across
- * `@doko/react-native-pdf-editor` (Nitro v0) and `@doko/nitro-ui-pdf-editor` (Nitro v1).
+ * `@doko/react-native-pdf-editor` (Nitro v0) and `nitro-ui-pdf-editor` (Nitro v1).
  */
 
 /** Matches PoDoFo's own PdfHashingAlgorithm names (the only 3 the remote-signing session supports). */

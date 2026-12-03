@@ -1,5 +1,5 @@
-import { PdfDocument, PdfRenderer } from '@doko/nitro-ui-pdf-editor';
 import { ExampleFs } from 'app-examplefs';
+import { PdfDocument, PdfRenderer } from 'nitro-ui-pdf-editor';
 import {
   ImageFactory,
   type Image as NitroImage,
