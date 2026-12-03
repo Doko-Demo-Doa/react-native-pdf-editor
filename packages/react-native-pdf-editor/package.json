@@ -26,7 +26,6 @@
     "cpp",
     "nitrogen",
     "nitro.json",
-    "Package.swift",
     "*.podspec",
     "react-native.config.js",
     "!ios/build",
