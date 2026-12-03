@@ -2,6 +2,18 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
+catalog:
+  react: 19.3.0
+  react-dom: 19.3.0
+  '@types/react': ^19.3.0
+  react-native: 0.88.1
+  '@react-native/babel-preset': 0.88.1
+  '@react-native/eslint-plugin': 0.88.1
+  react-native-nitro-modules: ^0.37.1
+  nitrogen: ^0.37.1
+  react-native-builder-bob: ^0.44.1
+  typescript: ^7.0.2
+
 nodeLinker: hoisted
 autoInstallPeers: true
 strictPeerDependencies: false
