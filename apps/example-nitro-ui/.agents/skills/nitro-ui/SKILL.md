@@ -1,12 +1,12 @@
 ---
-name: react-nitro
-description: Find and use the React Nitro SDK package docs when building features or configuring builds in a React Nitro app.
+name: nitro-ui
+description: Find and use the NitroUI SDK package docs when building features or configuring builds in a NitroUI app.
 ---
 
 From the app root, locate the installed CLI package:
 
 ```sh
-bun -e 'const manifest = require.resolve("react-nitro-cli/package.json"); console.log(manifest)'
+bun -e 'const manifest = require.resolve("nitro-ui-cli/package.json"); console.log(manifest)'
 ```
 
 Read `package-docs.md` next to that manifest to find the SDK packages relevant to the task, including optional packages. Use the package names and descriptions in that index to match the requested feature to its documentation.

@@ -1,7 +1,7 @@
 plugins {
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
-  id("com.margelo.reactnitro")
+  id("com.margelo.nitroui")
 }
 
 android {
@@ -28,6 +28,9 @@ android {
       signingConfig = signingConfigs.getByName("debug")
     }
     getByName("release") {
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
       // Caution! In production, you need to generate your own keystore file.
       // See https://developer.android.com/studio/publish/app-signing.
       signingConfig = signingConfigs.getByName("debug")

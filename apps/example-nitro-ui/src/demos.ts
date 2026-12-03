@@ -3,7 +3,7 @@ import { ExampleFs } from 'app-examplefs';
 import {
   ImageFactory,
   type Image as NitroImage,
-} from 'react-nitro-renderer/hybrids';
+} from 'nitro-ui-renderer/hybrids';
 
 const fs = new ExampleFs();
 

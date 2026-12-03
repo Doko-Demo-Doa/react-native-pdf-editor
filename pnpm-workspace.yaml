@@ -15,8 +15,9 @@ catalog:
   react-native-builder-bob: ^0.44.1
   typescript: ^7.0.2
   nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-  react-nitro-cli: 0.0.1-alpha.17
-  react-nitro-renderer: 0.0.1-alpha.17
+  nitro-ui-cli: 0.3.0
+  nitro-ui-core: 0.3.0
+  nitro-ui-renderer: 0.3.0
 
 nodeLinker: hoisted
 autoInstallPeers: true
@@ -63,5 +64,20 @@ minimumReleaseAgeExclude:
   - babel-preset-expo@58.0.28
   - expo-server@58.1.1
   - '@expo/metro-runtime@58.0.18'
+  - nitro-hermes-darwin-arm64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes-linux-x64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes-windows64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes@0.3.0
+  - nitro-networking@0.3.0
+  - nitro-ui-bundler@0.3.0
+  - nitro-ui-cli@0.3.0
+  - nitro-ui-core@0.3.0
+  - nitro-ui-dev@0.3.0
+  - nitro-ui-harness@0.3.0
+  - nitro-ui-layout-starlight@0.3.0
+  - nitro-ui-layout@0.3.0
+  - nitro-ui-navigation@0.3.0
+  - nitro-ui-renderer@0.3.0
+  - nitro-ui-runtime@0.3.0
 patchedDependencies:
   '@expo/metro-config': patches/@expo__metro-config.patch

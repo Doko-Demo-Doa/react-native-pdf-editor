@@ -36,9 +36,7 @@ concurrency:
 
 jobs:
   build-android:
-    # react-nitro-hermes@0.0.1-alpha.17 ships a macOS arm64 `shermes` binary,
-    # so Android CMake builds must run on macos-latest until Linux binaries ship.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     env:
       TURBO_CACHE_DIR: .turbo/nitro-ui-android

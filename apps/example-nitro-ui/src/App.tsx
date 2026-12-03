@@ -1,6 +1,5 @@
-import type { Image as NitroImage } from 'react-nitro-renderer/hybrids';
+import type { Image as NitroImage } from 'nitro-ui-renderer/hybrids';
 
-import { useCallback, useState } from 'react';
 import {
   Image,
   ScrollView,
@@ -8,7 +7,8 @@ import {
   Text,
   useSafeAreaInsets,
   View,
-} from 'react-nitro-renderer';
+} from 'nitro-ui-renderer';
+import { useCallback, useState } from 'react';
 
 import { ActionButton } from './components/ActionButton';
 import {

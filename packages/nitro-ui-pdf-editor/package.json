@@ -6,8 +6,7 @@
     "android",
     "ios",
     "nitro-ui",
-    "pdf",
-    "react-nitro"
+    "pdf"
   ],
   "homepage": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor#readme",
   "bugs": {

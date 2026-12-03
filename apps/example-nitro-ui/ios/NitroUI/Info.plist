@@ -11,10 +11,10 @@
 	</dict>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_reactnitro._tcp</string>
+		<string>_nitroui._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Find React Nitro dev servers on your network.</string>
+	<string>Find NitroUI dev servers on your network.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

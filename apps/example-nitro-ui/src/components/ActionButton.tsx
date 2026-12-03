@@ -1,5 +1,5 @@
+import { TapGestureRecognizer, Text, View } from 'nitro-ui-renderer';
 import { useMemo } from 'react';
-import { TapGestureRecognizer, Text, View } from 'react-nitro-renderer';
 
 export interface ActionButtonProps {
   title: string;
@@ -16,7 +16,7 @@ export function ActionButton({
   accent = false,
   disabled = false,
 }: ActionButtonProps) {
-  const tap = useMemo(() => {
+  const gestureRecognizers = useMemo(() => {
     const recognizer = new TapGestureRecognizer();
     recognizer.numberOfTapsRequired = 1;
     recognizer.onTap = () => {
@@ -24,12 +24,12 @@ export function ActionButton({
         onPress();
       }
     };
-    return recognizer;
+    return [recognizer];
   }, [disabled, onPress]);
 
   return (
     <View
-      gestureRecognizers={() => [tap]}
+      gestureRecognizers={gestureRecognizers}
       layout={{
         paddingHorizontal: 14,
         paddingVertical: 12,

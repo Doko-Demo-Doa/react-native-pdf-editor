@@ -3,20 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare:native": "react-nitro prepare",
-    "start": "react-nitro start",
-    "ios": "react-nitro ios",
-    "android": "react-nitro android",
-    "build:ios": "xcodebuild ONLY_ACTIVE_ARCH=YES -project ios/ReactNitro.xcodeproj -scheme ReactNitro -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build -quiet",
+    "prepare:native": "nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "build:ios": "xcodebuild ONLY_ACTIVE_ARCH=YES -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build -quiet",
     "build:android": "cd android && ./gradlew assembleDebug -Dorg.gradle.jvmargs=-Xmx4g",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@doko/nitro-ui-pdf-editor": "workspace:*",
     "app-examplefs": "workspace:*",
-    "react": "catalog:",
-    "react-nitro-cli": "catalog:",
-    "react-nitro-renderer": "catalog:"
+    "nitro-ui-cli": "catalog:",
+    "nitro-ui-core": "catalog:",
+    "nitro-ui-renderer": "catalog:",
+    "react": "catalog:"
   },
   "devDependencies": {
     "@types/react": "catalog:",

@@ -1,15 +1,15 @@
-import ReactNitroApp
-import ReactNitroDev
-import ReactNitroRuntime
+import NitroUIApp
+import NitroUIDev
+import NitroUIRuntime
 import UIKit
 
 @main
-final class AppDelegate: ReactNitroAppDelegate {
+final class AppDelegate: NitroUIAppDelegate {
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    reactNitroRegisterAppModules()
+    nitroUIRegisterAppModules()
     registerDevLoader()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
