@@ -9,7 +9,13 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "nitrogen": "nitrogen"
+  },
   "dependencies": {
-    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+    "nitro-core": "catalog:"
+  },
+  "devDependencies": {
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
   }
 }

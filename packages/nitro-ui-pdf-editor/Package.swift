@@ -40,19 +40,23 @@ func userHeaderSearchPaths(relativeTo targetPath: String) -> [CXXSetting] {
 // Bare-host integration. Nitrogen generates the bindings; this manifest owns the targets.
 let package = Package(
   name: name,
-  platforms: [.iOS("16.3"), .macOS(.v13)],
+  platforms: [.iOS(.v16), .macOS(.v13)],
   products: [
     .library(name: name, targets: ["\(name)Cxx", name, "\(name)SwiftBridge"])
   ],
   dependencies: [
-    .package(path: "../nitro-core"),
-    .package(url: "https://github.com/Doko-Demo-Doa/podofo", from: "0.1.3"),
+    .package(path: "../nitro-core")
   ],
   targets: [
+    .binaryTarget(
+      name: "PoDoFo",
+      url: "https://github.com/Doko-Demo-Doa/podofo/releases/download/v0.1.3/PoDoFo-0.1.3.xcframework.zip",
+      checksum: "ae423da429700be8b1d63004542f8aa029102c55b18e4776d13f1674a09e9129"
+    ),
     .target(
       name: "\(name)Cxx",
       dependencies: nitroDependencies + [
-        .product(name: "PoDoFo", package: "podofo")
+        .target(name: "PoDoFo")
       ],
       path: ".",
       exclude: excludes(in: ".", keeping: cxxSources),

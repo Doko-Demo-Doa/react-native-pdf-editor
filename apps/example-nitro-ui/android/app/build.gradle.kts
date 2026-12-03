@@ -6,7 +6,7 @@ plugins {
 
 android {
   namespace = "com.example.pdfeditornitroexample"
-  compileSdk = 36
+  compileSdk = 37
   ndkVersion = "29.0.14206865"
   defaultConfig {
     applicationId = "com.example.pdfeditornitroexample"

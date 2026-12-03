@@ -148,7 +148,7 @@ void HybridPdfDocument::removePageAt(double index) {
 
 void HybridPdfDocument::appendPagesFrom(
     const HybridPdfDocumentSpecCxx& source) {
-  auto& src = static_cast<HybridPdfDocument&>(*source.getNativeObject());
+  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }
@@ -163,7 +163,7 @@ void HybridPdfDocument::appendPagesFrom(
 void HybridPdfDocument::appendPageRangeFrom(
     const HybridPdfDocumentSpecCxx& source, double pageIndex,
     double pageCount) {
-  auto& src = static_cast<HybridPdfDocument&>(*source.getNativeObject());
+  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }
@@ -176,7 +176,7 @@ void HybridPdfDocument::appendPageRangeFrom(
 void HybridPdfDocument::insertPageFrom(
     double atIndex, const HybridPdfDocumentSpecCxx& source,
     double pageIndex) {
-  auto& src = static_cast<HybridPdfDocument&>(*source.getNativeObject());
+  auto& src = dynamic_cast<HybridPdfDocument&>(*source.getNativeObject());
   if (&src == this) {
     throw std::invalid_argument("Cannot merge a document into itself");
   }

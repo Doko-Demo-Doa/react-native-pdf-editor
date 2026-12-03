@@ -5,6 +5,8 @@ import com.podofo.android.PdfImage as PodofoImage
 
 @DoNotStrip
 class HybridPdfImage(internal val native: PodofoImage) : HybridPdfImageSpec() {
+  companion object : HybridPdfImageSpec.Companion
+
   override val width: Double
     get() = native.width.toDouble()
 

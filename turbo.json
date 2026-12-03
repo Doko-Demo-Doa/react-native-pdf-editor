@@ -13,6 +13,7 @@
       "outputs": ["lib/**", "nitrogen/**"]
     },
     "typecheck": {
+      "dependsOn": ["^nitrogen", "nitrogen"],
       "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
       "outputs": []
     },
@@ -23,7 +24,7 @@
     "clean": {
       "cache": false
     },
-    "build:android": {
+    "example-rn#build:android": {
       "dependsOn": ["^nitrogen"],
       "env": ["ANDROID_HOME", "ORG_GRADLE_PROJECT_newArchEnabled"],
       "inputs": [
@@ -43,7 +44,7 @@
       ],
       "outputs": []
     },
-    "build:ios": {
+    "example-rn#build:ios": {
       "dependsOn": ["^nitrogen"],
       "env": [
         "RCT_NEW_ARCH_ENABLED",
@@ -65,6 +66,44 @@
         "!../../packages/react-native-pdf-editor/ios/Frameworks/**",
         "../../packages/react-native-pdf-editor/cpp/**",
         "../../packages/react-native-pdf-editor/src/**"
+      ],
+      "outputs": []
+    },
+    "example-nitro-ui#build:android": {
+      "dependsOn": ["^nitrogen"],
+      "env": ["ANDROID_HOME"],
+      "inputs": [
+        "package.json",
+        "app.json",
+        "src/**",
+        "Modules/**",
+        "!Modules/**/nitrogen/**",
+        "android/**",
+        "!android/.gradle/**",
+        "!android/build/**",
+        "!android/app/build/**",
+        "../../packages/nitro-ui-pdf-editor/package.json",
+        "../../packages/nitro-ui-pdf-editor/nitro.json",
+        "../../packages/nitro-ui-pdf-editor/android/**",
+        "../../packages/nitro-ui-pdf-editor/src/**"
+      ],
+      "outputs": []
+    },
+    "example-nitro-ui#build:ios": {
+      "dependsOn": ["^nitrogen"],
+      "inputs": [
+        "package.json",
+        "app.json",
+        "src/**",
+        "Modules/**",
+        "!Modules/**/nitrogen/**",
+        "ios/**",
+        "!ios/build/**",
+        "../../packages/nitro-ui-pdf-editor/package.json",
+        "../../packages/nitro-ui-pdf-editor/nitro.json",
+        "../../packages/nitro-ui-pdf-editor/Package.swift",
+        "../../packages/nitro-ui-pdf-editor/ios/**",
+        "../../packages/nitro-ui-pdf-editor/src/**"
       ],
       "outputs": []
     }

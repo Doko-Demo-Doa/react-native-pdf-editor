@@ -43,8 +43,8 @@ class HybridPdfPainter : public HybridPdfPainterSpec {
                double fontSize) override;
   void drawText(const std::string& text, double x, double y) override;
   void drawImage(const HybridPdfImageSpecCxx& image, double x,
-                 double y, std::optional<double> scaleX,
-                 std::optional<double> scaleY) override;
+                 double y, const std::optional<double>& scaleX,
+                 const std::optional<double>& scaleY) override;
   void drawLine(double x1, double y1, double x2, double y2) override;
   void drawRectangle(double x, double y, double width, double height,
                      bool fill) override;
