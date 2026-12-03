@@ -101,7 +101,7 @@ jobs:
           pnpm exec turbo run build:android --filter=example-nitro-ui --cache-dir="${{ env.TURBO_CACHE_DIR }}"
 
   build-ios:
-    runs-on: macos-latest
+    runs-on: xcode-27
 
     env:
       TURBO_CACHE_DIR: .turbo/nitro-ui-ios
