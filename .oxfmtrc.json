@@ -6,7 +6,14 @@
   "tabWidth": 2,
   "trailingComma": "es5",
   "useTabs": false,
-  "ignorePatterns": ["node_modules/", "lib/", "example/dist/"],
+  "ignorePatterns": [
+    "node_modules/",
+    "**/lib/",
+    "**/nitrogen/",
+    "apps/example-rn/dist/",
+    "apps/example-rn/ios/",
+    "apps/example-rn/android/"
+  ],
   "sortImports": {
     "groups": [
       "type-import",

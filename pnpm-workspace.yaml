@@ -1,5 +1,6 @@
 packages:
-  - example
+  - 'packages/*'
+  - 'apps/*'
 
 nodeLinker: hoisted
 autoInstallPeers: true

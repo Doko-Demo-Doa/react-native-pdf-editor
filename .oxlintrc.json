@@ -52,7 +52,14 @@
     "window": "readonly",
     "XMLHttpRequest": "readonly"
   },
-  "ignorePatterns": ["node_modules/", "lib/"],
+  "ignorePatterns": [
+    "node_modules/",
+    "**/lib/",
+    "**/nitrogen/",
+    "apps/example-rn/dist/",
+    "apps/example-rn/ios/",
+    "apps/example-rn/android/"
+  ],
   "rules": {
     "no-cond-assign": "warn",
     "no-const-assign": "error",

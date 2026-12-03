@@ -45,7 +45,7 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Run unit tests
-        run: pnpm test --maxWorkers=2 --coverage
+        run: pnpm exec turbo run test -- --maxWorkers=2 --coverage
 
   build-library:
     runs-on: ubuntu-latest
@@ -58,7 +58,7 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Build package
-        run: pnpm prepare
+        run: pnpm build
 
   build-android:
     runs-on: ubuntu-latest
@@ -107,7 +107,7 @@ jobs:
       - name: Prebuild expo app for Android
         if: env.turbo_cache_hit != 1
         run: |
-          pnpm --filter react-native-pdf-editor-example exec expo prebuild --platform android
+          pnpm --filter example-rn exec expo prebuild --platform android
 
       - name: Cache Gradle
         if: env.turbo_cache_hit != 1
@@ -116,7 +116,7 @@ jobs:
           path: |
             ~/.gradle/wrapper
             ~/.gradle/caches
-          key: ${{ runner.os }}-gradle-${{ hashFiles('example/android/gradle/wrapper/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('apps/example-rn/android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
@@ -170,7 +170,7 @@ jobs:
       - name: Prebuild expo app for iOS
         if: env.turbo_cache_hit != 1
         run: |
-          pnpm --filter react-native-pdf-editor-example exec expo prebuild --platform ios
+          pnpm --filter example-rn exec expo prebuild --platform ios
 
       - name: Build example for iOS
         run: |

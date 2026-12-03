@@ -3,23 +3,48 @@
   "globalDependencies": [".nvmrc", "pnpm-workspace.yaml"],
   "globalEnv": ["NODE_ENV"],
   "tasks": {
+    "nitrogen": {
+      "inputs": ["src/**/*.nitro.ts", "nitro.json", "package.json"],
+      "outputs": ["nitrogen/**"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
+      "outputs": ["lib/**", "nitrogen/**"]
+    },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
+      "outputs": []
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
+      "outputs": ["coverage/**"]
+    },
+    "clean": {
+      "cache": false
+    },
     "build:android": {
+      "dependsOn": ["^nitrogen"],
       "env": ["ANDROID_HOME", "ORG_GRADLE_PROJECT_newArchEnabled"],
       "inputs": [
         "package.json",
-        "android",
-        "!android/build",
-        "src/*.ts",
-        "src/*.tsx",
-        "example/package.json",
-        "example/android",
-        "!example/android/.gradle",
-        "!example/android/build",
-        "!example/android/app/build"
+        "app.json",
+        "plugins/**",
+        "android/**",
+        "!android/.gradle/**",
+        "!android/build/**",
+        "!android/app/build/**",
+        "../../packages/react-native-pdf-editor/package.json",
+        "../../packages/react-native-pdf-editor/nitro.json",
+        "../../packages/react-native-pdf-editor/android/**",
+        "!../../packages/react-native-pdf-editor/android/build/**",
+        "../../packages/react-native-pdf-editor/cpp/**",
+        "../../packages/react-native-pdf-editor/src/**"
       ],
       "outputs": []
     },
     "build:ios": {
+      "dependsOn": ["^nitrogen"],
       "env": [
         "RCT_NEW_ARCH_ENABLED",
         "RCT_REMOVE_LEGACY_ARCH",
@@ -28,14 +53,18 @@
       ],
       "inputs": [
         "package.json",
-        "*.podspec",
-        "ios",
-        "src/*.ts",
-        "src/*.tsx",
-        "example/package.json",
-        "example/ios",
-        "!example/ios/build",
-        "!example/ios/Pods"
+        "app.json",
+        "plugins/**",
+        "ios/**",
+        "!ios/build/**",
+        "!ios/Pods/**",
+        "../../packages/react-native-pdf-editor/package.json",
+        "../../packages/react-native-pdf-editor/nitro.json",
+        "../../packages/react-native-pdf-editor/*.podspec",
+        "../../packages/react-native-pdf-editor/ios/**",
+        "!../../packages/react-native-pdf-editor/ios/Frameworks/**",
+        "../../packages/react-native-pdf-editor/cpp/**",
+        "../../packages/react-native-pdf-editor/src/**"
       ],
       "outputs": []
     }

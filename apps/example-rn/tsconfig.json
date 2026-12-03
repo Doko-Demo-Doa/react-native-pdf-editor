@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "customConditions": ["react-native-pdf-editor-source"],
+    "paths": {
+      "@doko/react-native-pdf-editor": [
+        "../../packages/react-native-pdf-editor/src/index"
+      ],
+      "@doko/react-native-pdf-editor/signing": [
+        "../../packages/react-native-pdf-editor/src/signing"
+      ],
+      "@/*": ["./*"]
+    }
+  },
+  "exclude": ["../../packages/react-native-pdf-editor/lib"],
+  "include": ["**/*.ts", "**/*.tsx", "uniwind.d.ts"]
+}
