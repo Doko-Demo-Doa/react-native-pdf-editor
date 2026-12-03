@@ -58,7 +58,8 @@
     "**/nitrogen/",
     "apps/example-rn/dist/",
     "apps/example-rn/ios/",
-    "apps/example-rn/android/"
+    "apps/example-rn/android/",
+    "apps/example-rn/uniwind-types.d.ts"
   ],
   "rules": {
     "no-cond-assign": "warn",
