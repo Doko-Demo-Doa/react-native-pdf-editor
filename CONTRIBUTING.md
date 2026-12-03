@@ -8,8 +8,8 @@ We want this community to be friendly and respectful to each other. Please follo
 
 This project is a monorepo managed using [pnpm workspaces](https://pnpm.io/workspaces). It contains the following packages:
 
-- The library package in the root directory.
-- An example app in the `example/` directory.
+- The library package in `packages/react-native-pdf-editor/`.
+- An example app in `apps/example-rn/`.
 
 To get started with the project, make sure you have the correct version of [Node.js](https://nodejs.org/) installed. See the [`.nvmrc`](./.nvmrc) file for the version used in this project.
 
@@ -36,13 +36,13 @@ To invoke **Nitrogen**, use the following command:
 pnpm nitrogen
 ```
 
-The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
+The [example app](/apps/example-rn/) demonstrates usage of the library. You need to run it to test any changes you make.
 
 It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
 
-If you want to use Android Studio or Xcode to edit the native code, you can open the `example/android` or `example/ios` directories respectively in those editors. To edit the Objective-C or Swift files, open `example/ios/PdfEditorExample.xcworkspace` in Xcode and find the source files at `Pods > Development Pods > react-native-pdf-editor`.
+If you want to use Android Studio or Xcode to edit the native code, you can open the `apps/example-rn/android` or `apps/example-rn/ios` directories respectively in those editors. To edit the Objective-C or Swift files, open `apps/example-rn/ios/PdfEditorExample.xcworkspace` in Xcode and find the source files at `Pods > Development Pods > PdfEditor`.
 
-To edit the Java or Kotlin files, open `example/android` in Android studio and find the source files at `react-native-pdf-editor` under `Android`.
+To edit the Java or Kotlin files, open `apps/example-rn/android` in Android studio and find the source files at `react-native-pdf-editor` under `Android`.
 
 You can use various commands from the root directory to work with the project.
 

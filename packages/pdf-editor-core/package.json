@@ -1,0 +1,65 @@
+{
+  "name": "@doko/pdf-editor-core",
+  "version": "0.7.0",
+  "description": "Shared framework-agnostic TypeScript core for react-native-pdf-editor and nitro-ui-pdf-editor.",
+  "license": "MIT",
+  "author": "Quan Pham <phamvanquan@live.com> (https://github.com/Doko-Demo-Doa/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Doko-Demo-Doa/react-native-pdf-editor.git",
+    "directory": "packages/pdf-editor-core"
+  },
+  "files": [
+    "src",
+    "lib",
+    "LICENSE"
+  ],
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native-pdf-editor-source": "./src/index.ts",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./signing": {
+      "react-native-pdf-editor-source": "./src/signing/index.ts",
+      "types": "./lib/typescript/src/signing/index.d.ts",
+      "default": "./lib/module/signing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "clean": "del-cli lib",
+    "build": "bob build",
+    "prepare": "bob build",
+    "typecheck": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "del-cli": "^8.0.1",
+    "react-native-builder-bob": "catalog:",
+    "typescript": "catalog:"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "name": "@doko/react-native-pdf-editor",
+  "version": "0.7.0",
+  "description": "React Native PDF editor, powered by PoDoFo with PadES signing support.",
+  "keywords": [
+    "android",
+    "ios",
+    "react-native"
+  ],
+  "homepage": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor#readme",
+  "bugs": {
+    "url": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor/issues"
+  },
+  "license": "MIT",
+  "author": "Quan Pham <phamvanquan@live.com> (https://github.com/Doko-Demo-Doa/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Doko-Demo-Doa/react-native-pdf-editor.git",
+    "directory": "packages/react-native-pdf-editor"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "nitrogen",
+    "nitro.json",
+    "*.podspec",
+    "react-native.config.js",
+    "!ios/build",
+    "!ios/Frameworks",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native-pdf-editor-source": "./src/index.tsx",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./signing": {
+      "react-native-pdf-editor-source": "./src/signing.ts",
+      "types": "./lib/typescript/src/signing.d.ts",
+      "default": "./lib/module/signing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "clean": "del-cli lib nitrogen",
+    "build": "bob build",
+    "prepare": "bob build",
+    "nitrogen": "nitrogen",
+    "typecheck": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@doko/pdf-editor-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@vitest/coverage-v8": "^5.0.5",
+    "nitrogen": "catalog:",
+    "react": "catalog:",
+    "react-native": "catalog:",
+    "react-native-builder-bob": "catalog:",
+    "react-native-nitro-modules": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "vitest-native": "^0.13.0"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-nitro-modules": "^0.36.1"
+  },
+  "codegenConfig": {
+    "name": "PdfEditorSpec",
+    "type": "all",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.margelo.nitro.pdfeditor"
+    }
+  },
+  "create-react-native-library": {
+    "type": "nitro-module",
+    "languages": "kotlin-swift",
+    "tools": [
+      "oxlint",
+      "vitest",
+      "lefthook",
+      "release-it"
+    ],
+    "version": "0.63.0"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "custom",
+        {
+          "script": "nitrogen",
+          "clean": "nitrogen/"
+        }
+      ],
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release ${version}",
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": false
+    },
+    "github": {
+      "release": false
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
+  }
+}

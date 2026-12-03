@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "PdfEditor Example",
+    "slug": "react-native-pdf-editor-example",
+    "version": "1.0.0",
+    "scheme": "pdfeditorexample",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "experiments": {
+      "reactCompiler": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pdfeditor.example",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Allow PdfEditor Example to use Face ID to protect the demo signing key.",
+        "NSPhotoLibraryUsageDescription": "Allow PdfEditor Example to choose a signature image from your photo library.",
+        "NFCReaderUsageDescription": "Allow PdfEditor Example to communicate with your YubiKey over NFC.",
+        "com.apple.developer.nfc.readersession.formats": ["TAG"],
+        "com.apple.developer.nfc.readersession.iso7816.select-identifiers": [
+          "A000000527471117",
+          "A0000006472F0001",
+          "A0000005272101",
+          "A000000308",
+          "A000000527200101",
+          "A000000151000000"
+        ]
+      },
+      "entitlements": {
+        "com.apple.developer.nfc.readersession.formats": ["TAG"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "pdfeditor.example"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "compileSdkVersion": 37,
+            "extraProguardRules": "-dontwarn edu.umd.cs.findbugs.annotations.SuppressFBWarnings"
+          },
+          "ios": {
+            "usePrecompiledModules": false
+          }
+        }
+      ],
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PdfEditor Example to choose a signature image from your photo library."
+        }
+      ],
+      "expo-secure-store",
+      "react-native-quick-crypto",
+      "./plugins/withYubiKitPodfile.js",
+      "expo-sharing",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ]
+  }
+}

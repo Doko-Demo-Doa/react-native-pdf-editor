@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "paths": {
+      "@doko/react-native-pdf-editor": ["./src/index"],
+      "@doko/react-native-pdf-editor/signing": ["./src/signing"]
+    }
+  }
+}

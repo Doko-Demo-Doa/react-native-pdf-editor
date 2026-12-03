@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["pdfeditor"],
+  "apple": {
+    "moduleName": "PdfEditor"
+  },
+  "android": {
+    "namespace": ["pdfeditor"],
+    "cxxLibName": "PdfEditor"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

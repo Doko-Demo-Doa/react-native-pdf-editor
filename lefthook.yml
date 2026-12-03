@@ -3,17 +3,17 @@ pre-commit:
   commands:
     lint:
       glob: '*.{js,ts,jsx,tsx}'
-      run: npx oxlint {staged_files}
+      run: pnpm exec oxlint {staged_files}
 
     format:
       glob: '*.{js,ts,jsx,tsx,json,md}'
-      run: npx oxfmt --check {staged_files}
+      run: pnpm exec oxfmt --check {staged_files}
 
     types:
-      glob: '*.{js,ts, jsx, tsx}'
-      run: npx tsc -p tsconfig.build.json && npx tsc -p example/tsconfig.json
+      glob: '*.{js,ts,jsx,tsx}'
+      run: pnpm typecheck
 commit-msg:
   parallel: true
   commands:
     commitlint:
-      run: npx commitlint --edit
+      run: pnpm exec commitlint --edit

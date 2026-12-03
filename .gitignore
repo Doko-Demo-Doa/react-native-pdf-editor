@@ -43,10 +43,10 @@ android.iml
 
 # Cocoapods
 #
-example/ios/Pods
+apps/example-rn/ios/Pods
 
 # Ruby
-example/vendor/
+apps/example-rn/vendor/
 
 # node.js
 #
@@ -58,8 +58,8 @@ yarn-error.log
 # BUCK
 buck-out/
 \.buckd/
-android/app/libs
-android/keystores/debug.keystore
+**/android/app/libs
+**/android/keystores/debug.keystore
 
 # Expo
 .expo/
@@ -71,16 +71,20 @@ android/keystores/debug.keystore
 lib/
 
 # React Native Codegen
-ios/generated
-android/generated
+**/ios/generated
+**/android/generated
 
 # React Native Nitro Modules
 nitrogen/
 
 # Downloaded prebuilt frameworks (fetched by PdfEditor.podspec prepare_command)
-ios/Frameworks/
+**/ios/Frameworks/
 
 # Vitest
 coverage/
 
 .pnpm-store/
+
+# SwiftPM
+.build/
+.swiftpm/

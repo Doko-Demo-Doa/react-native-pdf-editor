@@ -1,0 +1,146 @@
+name: CI (NitroUI)
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/pdf-editor-core/**'
+      - 'packages/nitro-ui-pdf-editor/**'
+      - 'apps/example-nitro-ui/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - '.github/workflows/ci-nitro-ui.yml'
+      - '.github/actions/setup/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'packages/pdf-editor-core/**'
+      - 'packages/nitro-ui-pdf-editor/**'
+      - 'apps/example-nitro-ui/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - '.github/workflows/ci-nitro-ui.yml'
+      - '.github/actions/setup/**'
+  merge_group:
+    types:
+      - checks_requested
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    env:
+      TURBO_CACHE_DIR: .turbo/nitro-ui-android
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Prepare NitroUI app
+        run: pnpm --filter example-nitro-ui prepare:native
+
+      - name: Cache turborepo for NitroUI Android
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.TURBO_CACHE_DIR }}
+          key: ${{ runner.os }}-turborepo-nitro-ui-android-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-turborepo-nitro-ui-android-
+
+      - name: Check turborepo cache for NitroUI Android
+        run: |
+          TURBO_CACHE_STATUS=$(node -p "($(pnpm exec turbo run build:android --filter=example-nitro-ui --cache-dir="${{ env.TURBO_CACHE_DIR }}" --dry=json)).tasks.find(t => t.task === 'build:android').cache.status")
+
+          if [[ $TURBO_CACHE_STATUS == "HIT" ]]; then
+            echo "turbo_cache_hit=1" >> $GITHUB_ENV
+          fi
+
+      - name: Install JDK
+        if: env.turbo_cache_hit != 1
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Finalize Android SDK
+        if: env.turbo_cache_hit != 1
+        run: |
+          /bin/bash -c "yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "ndk;29.0.14206865"
+
+      - name: Cache Gradle
+        if: env.turbo_cache_hit != 1
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/wrapper
+            ~/.gradle/caches
+          key: ${{ runner.os }}-gradle-nitro-ui-${{ hashFiles('apps/example-nitro-ui/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-nitro-ui-
+
+      - name: Build NitroUI example for Android
+        env:
+          JAVA_OPTS: '-XX:MaxHeapSize=6g'
+        run: |
+          pnpm exec turbo run build:android --filter=example-nitro-ui --cache-dir="${{ env.TURBO_CACHE_DIR }}"
+
+  build-ios:
+    runs-on: xcode-27
+
+    env:
+      TURBO_CACHE_DIR: .turbo/nitro-ui-ios
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Prepare NitroUI app
+        run: pnpm --filter example-nitro-ui prepare:native
+
+      - name: Cache turborepo for NitroUI iOS
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.TURBO_CACHE_DIR }}
+          key: ${{ runner.os }}-turborepo-nitro-ui-ios-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-turborepo-nitro-ui-ios-
+
+      - name: Check turborepo cache for NitroUI iOS
+        run: |
+          TURBO_CACHE_STATUS=$(node -p "($(pnpm exec turbo run build:ios --filter=example-nitro-ui --cache-dir="${{ env.TURBO_CACHE_DIR }}" --dry=json)).tasks.find(t => t.task === 'build:ios').cache.status")
+
+          if [[ $TURBO_CACHE_STATUS == "HIT" ]]; then
+            echo "turbo_cache_hit=1" >> $GITHUB_ENV
+          fi
+
+      - name: Use latest Xcode version
+        if: env.turbo_cache_hit != 1
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest
+
+      - name: Build NitroUI example for iOS
+        run: |
+          pnpm exec turbo run build:ios --filter=example-nitro-ui --cache-dir="${{ env.TURBO_CACHE_DIR }}"

@@ -202,13 +202,13 @@ await signPdf(signer, {
 });
 ```
 
-More usage (forms, annotations, encryption, rendering, text extraction, PAdES B-T/B-LT/B-LTA) is demonstrated in the [`example/`](example/) app.
+More usage (forms, annotations, encryption, rendering, text extraction, PAdES B-T/B-LT/B-LTA) is demonstrated in the [`apps/example-rn/`](apps/example-rn/) app.
 
 ---
 
 ## Example app
 
-A runnable example app is included in [`example/`](./example) (Expo, exercises document creation, painting, saving, rendering, and text extraction end to end).
+A runnable example app is included in [`apps/example-rn/`](./apps/example-rn) (Expo, exercises document creation, painting, saving, rendering, and text extraction end to end).
 
 ```sh
 pnpm install

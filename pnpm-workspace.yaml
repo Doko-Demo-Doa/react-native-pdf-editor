@@ -1,5 +1,23 @@
 packages:
-  - example
+  - 'packages/*'
+  - 'apps/*'
+  - 'apps/example-nitro-ui/Modules/*'
+
+catalog:
+  react: 19.3.0
+  react-dom: 19.3.0
+  '@types/react': ^19.3.0
+  react-native: 0.88.1
+  '@react-native/babel-preset': 0.88.1
+  '@react-native/eslint-plugin': 0.88.1
+  react-native-nitro-modules: ^0.37.1
+  nitrogen: ^0.37.1
+  react-native-builder-bob: ^0.44.1
+  typescript: ^7.0.2
+  nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+  nitro-ui-cli: 0.3.0
+  nitro-ui-core: 0.3.0
+  nitro-ui-renderer: 0.3.0
 
 nodeLinker: hoisted
 autoInstallPeers: true
@@ -15,23 +33,23 @@ minimumReleaseAgeExclude:
   - uuid@11.1.1
   - '@doko/react-native-yubikit'
   - expo-glass-effect@57.0.3
-  - '@expo/cli@57.0.24'
+  - '@expo/cli@57.0.24 || 58.1.23'
   - '@expo/fingerprint@0.20.13'
   - '@expo/prebuild-config@57.0.16'
   - expo-asset@57.0.17
   - expo-constants@57.0.18
-  - expo-file-system@57.0.7
+  - expo-file-system@57.0.7 || 58.0.16
   - expo-font@57.0.4
   - expo-keep-awake@57.0.2
   - expo-modules-autolinking@57.0.13
-  - expo-modules-core@57.0.18
-  - expo@57.0.22
-  - '@expo/ui@57.0.18'
+  - expo-modules-core@57.0.18 || 58.2.1
+  - expo@57.0.22 || 58.1.1
+  - '@expo/ui@57.0.18 || 58.1.0'
   - expo-document-picker@57.0.2
   - expo-image-picker@57.0.17
   - expo-linking@57.0.10
   - expo-local-authentication@57.0.3
-  - expo-router@57.0.21
+  - expo-router@57.0.21 || 58.0.34
   - expo-secure-store@57.0.4
   - expo-sharing@57.0.19
   - expo-symbols@57.0.3
@@ -40,5 +58,26 @@ minimumReleaseAgeExclude:
   - expo-json-utils@57.0.2
   - expo-manifests@57.0.2
   - expo-updates-interface@57.0.2
+  - '@expo/metro-config@58.0.25'
+  - '@expo/metro-file-map@58.0.8'
+  - '@expo/router-server@58.0.25'
+  - babel-preset-expo@58.0.28
+  - expo-server@58.1.1
+  - '@expo/metro-runtime@58.0.18'
+  - nitro-hermes-darwin-arm64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes-linux-x64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes-windows64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+  - nitro-hermes@0.3.0
+  - nitro-networking@0.3.0
+  - nitro-ui-bundler@0.3.0
+  - nitro-ui-cli@0.3.0
+  - nitro-ui-core@0.3.0
+  - nitro-ui-dev@0.3.0
+  - nitro-ui-harness@0.3.0
+  - nitro-ui-layout-starlight@0.3.0
+  - nitro-ui-layout@0.3.0
+  - nitro-ui-navigation@0.3.0
+  - nitro-ui-renderer@0.3.0
+  - nitro-ui-runtime@0.3.0
 patchedDependencies:
   '@expo/metro-config': patches/@expo__metro-config.patch
