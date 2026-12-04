@@ -1,5 +1,5 @@
 {
-  "name": "@doko/pdf-editor-core",
+  "name": "nitro-pdf-editor-core",
   "version": "0.7.0",
   "description": "Shared framework-agnostic TypeScript core for react-native-pdf-editor and nitro-ui-pdf-editor.",
   "license": "MIT",

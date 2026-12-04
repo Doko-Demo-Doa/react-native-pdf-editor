@@ -1,4 +1,4 @@
-import { createPdfRendererApi } from '@doko/pdf-editor-core';
+import { createPdfRendererApi } from 'nitro-pdf-editor-core';
 
 import { PdfEditorFactory } from './PdfEditorFactory';
 

@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 
 import { ActionButton } from '../components/ActionButton';
+import { PageThumbnailList } from '../components/PageThumbnailList';
 import {
   renderPagePreview,
   rotatePageAndSave,
@@ -215,18 +216,13 @@ export function ViewerScreen({
               >
                 PAGES
               </Text>
-              <View layout={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-                {Array.from({ length: document.pageCount }, (_, i) => (
-                  <ActionButton
-                    key={`page-${i}`}
-                    title={`Page ${i + 1}`}
-                    variant={i === pageIndex ? 'primary' : 'secondary'}
-                    compact
-                    disabled={loading}
-                    onPress={() => setPageIndex(i)}
-                  />
-                ))}
-              </View>
+              <PageThumbnailList
+                documentPath={document.path}
+                pageCount={document.pageCount}
+                selectedIndex={pageIndex}
+                disabled={loading}
+                onSelectPage={setPageIndex}
+              />
             </View>
           ) : null}
         </ScrollViewContent>

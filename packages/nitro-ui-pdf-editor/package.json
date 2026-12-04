@@ -54,8 +54,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@doko/pdf-editor-core": "workspace:*",
-    "nitro-core": "catalog:"
+    "nitro-core": "catalog:",
+    "nitro-pdf-editor-core": "workspace:*"
   },
   "devDependencies": {
     "del-cli": "^8.0.1",

@@ -69,7 +69,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@doko/pdf-editor-core": "workspace:*"
+    "nitro-pdf-editor-core": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",

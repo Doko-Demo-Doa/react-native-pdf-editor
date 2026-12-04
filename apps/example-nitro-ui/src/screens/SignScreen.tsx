@@ -10,6 +10,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 
 import { ActionButton } from '../components/ActionButton';
+import { PageThumbnailList } from '../components/PageThumbnailList';
 import {
   captureHandwrittenSignature,
   renderPagePreview,
@@ -29,9 +30,9 @@ export interface SignScreenProps {
 }
 
 const PLACEMENTS: Array<{ id: SignaturePlacement; label: string }> = [
-  { id: 'bottom-left', label: 'Bottom Left' },
+  { id: 'bottom-left', label: 'Left' },
   { id: 'bottom-center', label: 'Center' },
-  { id: 'bottom-right', label: 'Bottom Right' },
+  { id: 'bottom-right', label: 'Right' },
 ];
 
 export function SignScreen({
@@ -240,7 +241,7 @@ export function SignScreen({
             )}
           </View>
 
-          {document.pageCount > 1 ? (
+          {activeDoc.pageCount > 1 ? (
             <View layout={{ gap: 8 }}>
               <Text
                 fontSize={12}
@@ -249,18 +250,13 @@ export function SignScreen({
               >
                 TARGET PAGE
               </Text>
-              <View layout={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-                {Array.from({ length: document.pageCount }, (_, i) => (
-                  <ActionButton
-                    key={`sign-page-${i}`}
-                    title={`Page ${i + 1}`}
-                    variant={i === pageIndex ? 'primary' : 'secondary'}
-                    compact
-                    disabled={busy}
-                    onPress={() => setPageIndex(i)}
-                  />
-                ))}
-              </View>
+              <PageThumbnailList
+                documentPath={activeDoc.path}
+                pageCount={activeDoc.pageCount}
+                selectedIndex={pageIndex}
+                disabled={busy}
+                onSelectPage={setPageIndex}
+              />
             </View>
           ) : null}
 

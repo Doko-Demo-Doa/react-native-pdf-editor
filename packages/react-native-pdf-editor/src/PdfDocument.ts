@@ -1,4 +1,4 @@
-import { createPdfDocumentApi } from '@doko/pdf-editor-core';
+import { createPdfDocumentApi } from 'nitro-pdf-editor-core';
 
 import type { PdfDocument as PdfDocumentInstance } from './specs/PdfDocument.nitro';
 

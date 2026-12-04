@@ -172,6 +172,23 @@ export async function createSamplePdf(): Promise<PdfDocSummary> {
   return inspectPdf(outPath, 'NitroPDF-Sample.pdf');
 }
 
+export async function renderPageThumbnail(
+  path: string,
+  pageIndex: number
+): Promise<NitroImage> {
+  const bitmap = await PdfRenderer.renderPageToBitmap({
+    path,
+    pageIndex,
+    scale: 0.35,
+  });
+  return ImageFactory.loadFromRawPixelData({
+    buffer: bitmap.data,
+    width: bitmap.width,
+    height: bitmap.height,
+    pixelFormat: 'RGBA',
+  });
+}
+
 export async function renderPagePreview(
   path: string,
   pageIndex: number,
