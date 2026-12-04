@@ -59,7 +59,7 @@ jobs:
             PRERELEASE="${VERSION#*-}"
             DIST_TAG="${PRERELEASE%%.*}"
           fi
-          npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          npm stage publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
           rm -f "$TARBALL"
 
       - name: Publish nitro-ui-pdf-editor to npm (Trusted Publishing)
@@ -72,7 +72,7 @@ jobs:
             PRERELEASE="${VERSION#*-}"
             DIST_TAG="${PRERELEASE%%.*}"
           fi
-          npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          npm stage publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
           rm -f "$TARBALL"
 
       - name: Create GitHub release
