@@ -54,7 +54,7 @@
     "prepare": "pnpm run sync:core",
     "prepack": "pnpm run sync:core && nitrogen",
     "build": "pnpm run sync:core && nitrogen",
-    "typecheck": "pnpm run sync:core && tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "nitro-core": "catalog:"

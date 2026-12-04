@@ -3,12 +3,16 @@
   "globalDependencies": [".nvmrc", "pnpm-workspace.yaml"],
   "globalEnv": ["NODE_ENV"],
   "tasks": {
+    "sync:core": {
+      "inputs": ["../../packages/pdf-editor-core/src/**"],
+      "outputs": ["src/core/**"]
+    },
     "nitrogen": {
       "inputs": ["src/**/*.nitro.ts", "nitro.json", "package.json"],
       "outputs": ["nitrogen/**"]
     },
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "^sync:core", "sync:core"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "../../packages/pdf-editor-core/src/**",
@@ -18,7 +22,7 @@
       "outputs": ["lib/**", "nitrogen/**", "src/core/**"]
     },
     "typecheck": {
-      "dependsOn": ["^nitrogen", "nitrogen"],
+      "dependsOn": ["^sync:core", "sync:core", "^nitrogen", "nitrogen"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "../../packages/pdf-editor-core/src/**",

@@ -66,7 +66,7 @@
     "prepare": "pnpm run sync:core && bob build",
     "prepack": "pnpm run sync:core && bob build",
     "nitrogen": "nitrogen",
-    "typecheck": "pnpm run sync:core && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:watch": "vitest"
   },
