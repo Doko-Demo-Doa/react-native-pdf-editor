@@ -1,0 +1,75 @@
+name: Release (NitroUI)
+
+on:
+  push:
+    tags:
+      - 'nitro-v*'
+
+concurrency:
+  group: release-nitro-ui-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write # Required for npm Trusted Publishing (OIDC) + provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Verify tag matches package.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#nitro-ui-v}"
+          PKG_VERSION="$(node -p "require('./packages/nitro-ui-pdf-editor/package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+            exit 1
+          fi
+
+      - name: Lint files
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Typecheck files
+        run: pnpm typecheck
+
+      - name: Build package
+        run: pnpm --filter nitro-ui-pdf-editor build
+
+      - name: Copy README for publish
+        run: cp README.md packages/nitro-ui-pdf-editor/README.md
+
+      - name: Pack and publish to npm (Trusted Publishing)
+        working-directory: packages/nitro-ui-pdf-editor
+        run: |
+          TARBALL="$(pnpm pack | tail -n 1)"
+          VERSION="$(node -p "require('./package.json').version")"
+          DIST_TAG="latest"
+          if [[ "$VERSION" == *-* ]]; then
+            PRERELEASE="${VERSION#*-}"
+            DIST_TAG="${PRERELEASE%%.*}"
+          fi
+          npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          rm -f "$TARBALL"
+
+      - name: Create GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PRERELEASE_FLAG=""
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "nitro-ui-pdf-editor ${GITHUB_REF_NAME#nitro-ui-}" \
+            --generate-notes \
+            $PRERELEASE_FLAG
