@@ -49,6 +49,9 @@ jobs:
       - name: Build packages
         run: pnpm build
 
+      - name: Upgrade npm for staged publishing
+        run: npm install -g npm@latest
+
       - name: Publish @doko/react-native-pdf-editor to npm (Trusted Publishing)
         working-directory: packages/react-native-pdf-editor
         run: |
