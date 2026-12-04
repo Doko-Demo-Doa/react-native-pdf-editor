@@ -1,221 +1,91 @@
-# react-native-pdf-editor
+# nitro-pdf-editor
 
-![react-native-pdf-editor project thumbnail](./docs/assets/project-thumb.webp)
+![nitro-pdf-editor project thumbnail](./docs/assets/project-thumb.webp)
 
-`react-native-pdf-editor` is a fast React Native library for editing, manipulating, and signing PDF documents natively on mobile. Powered by PoDoFo (a C++ PDF library) and Nitro Modules, it provides identical functionality across both platforms. No server or remote API is involved - PDF operations happen entirely offline on your phone.
+`nitro-pdf-editor` is a monorepo of fast, offline-first mobile PDF libraries for **React Native** and **NitroUI**. Powered by a [PoDoFo](https://github.com/Doko-Demo-Doa/podofo) C++ fork and [Nitro Modules](https://nitro.margelo.com/), both packages share the exact same TypeScript API for creating, editing, rendering, and digitally signing PDFs (PAdES B-B/B-T/B-LT/B-LTA) entirely on-device.
 
-At its core, it is a modified wrapper around a [PoDoFo](https://github.com/Doko-Demo-Doa/podofo) fork for creating, editing, and digitally signing PDFs (PAdES B-B/B-T/B-LT/B-LTA), with fast direct C++ bindings via `react-native-nitro-modules`.
+> **Note:** Still in alpha — APIs may change. This library focuses on PDF manipulation, page rendering to bitmaps, and PAdES signing rather than providing a full interactive PDF viewer UI.
 
-So it is perfect for apps that need to generate reports or receipts, fill and annotate new/existing documents, assemble PDFs from multiple sources, protect files with passwords and permissions, render pages for previews or sharing, extract searchable text, or sign documents with external keys such as YubiKey, HSMs, and cloud KMS providers.
-
-Note: It is still in alpha, and the API may change.
-
-It also does not support viewing PDFs, only PDF manipulation.
-If you want to display PDFs in your UI, consider these other great solutions:
-
-- [react-native-pdf-jsi](https://github.com/126punith/react-native-pdf-jsi)
-- [react-native-pdf-viewer](https://github.com/alpha0010/react-native-pdf-viewer)
-- [react-native-pdf](https://github.com/wonday/react-native-pdf)
-
-[![npm version](https://img.shields.io/npm/v/@doko/react-native-pdf-editor?style=for-the-badge&color=blue)](https://www.npmjs.com/package/@doko/react-native-pdf-editor)
-[![Monthly downloads](https://img.shields.io/npm/dm/@doko/react-native-pdf-editor?style=for-the-badge)](https://www.npmjs.com/package/@doko/react-native-pdf-editor)
+[![npm version (React Native)](https://img.shields.io/npm/v/@doko/react-native-pdf-editor?style=for-the-badge&color=blue&label=react-native-pdf-editor)](https://www.npmjs.com/package/@doko/react-native-pdf-editor)
+[![npm version (NitroUI)](https://img.shields.io/npm/v/nitro-ui-pdf-editor?style=for-the-badge&color=0f766e&label=nitro-ui-pdf-editor)](https://www.npmjs.com/package/nitro-ui-pdf-editor)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.doko-demo-doa/podofo-android?style=for-the-badge&label=podofo-android&color=c71a36)](https://mvnrepository.com/artifact/io.github.doko-demo-doa/podofo-android)
-[![New Architecture](https://img.shields.io/badge/New%20Architecture-Only-5f3dc4?style=for-the-badge)](https://reactnative.dev/docs/the-new-architecture/landing-page)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Supported-3178C6?style=for-the-badge)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2f9e44?style=for-the-badge)](LICENSE)
-[![iOS](https://img.shields.io/badge/iOS-15.1%2B-000000?style=for-the-badge&logo=apple)](https://developer.apple.com/ios/)
-[![Android](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
 
 If you like my work, please...
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/dokodemodoa)
----
-
-## Features
-
-### PDF document editing
-
-Create, open, modify, and save PDF documents directly from React Native.
-
-Add, remove, rotate, resize, and reorder pages
-Merge multiple PDF documents
-Split documents or copy selected page ranges
-Insert pages from another PDF
-Load PDFs from file paths, with optional passwords
-Save edited documents to disk
-
-### Page painting
-
-Draw new page content with a native PDF painter.
-
-Draw text with standard PDF fonts or embedded custom TTF/OTF fonts
-Load custom fonts from files or in-memory buffers
-Embed PNG/JPEG image data and draw images onto pages
-Draw vector lines, rectangles, and circles
-Set RGB stroke and fill colors
-Use save/restore graphics-state operations
-
-### Annotations and form fields
-
-Create and inspect common PDF annotations and AcroForm fields.
-
-Create highlight, free-text, stamp, ink, and link annotations
-Read annotation types and update annotation contents and rectangles
-Create text box and checkbox AcroForm fields
-Read field names, values, types, and checked state
-Set text values and checkbox state
-
-### Encryption
-
-Protect documents with native PDF encryption.
-
-Set user and owner passwords
-Use AES-256 encryption for newly protected documents
-Control print, copy, edit, annotation, fill-and-sign, accessibility, assembly, and high-resolution print permissions
-Check whether an existing PDF is encrypted
-Open encrypted PDFs with a password
-
-### Page rendering and text extraction
-
-Render and inspect existing PDF page content from React Native.
-
-Render a PDF page to an RGBA8888 bitmap with `PdfRenderer.renderPageToBitmap`
-Encode rendered bitmaps to PNG or JPEG files with `PdfRenderer.writeBitmapToImage`
-Access rendered bitmap bytes as a zero-copy `ArrayBuffer`
-Extract content-stream text from a page
-Filter extracted text with a regex pattern
-
-### Signer-agnostic PAdES signing
-
-Sign PDFs with external keys without coupling the library to a specific key store.
-
-Use a plain `Signer` interface for certificate chains, raw signatures, and timestamps
-Plug in YubiKey, HSM, GoTrust, cloud KMS, remote-signing services, or an in-memory development key
-Sign through `signPdf` or the lower-level `PdfSigningSession` workflow
-Support PAdES B-B, B-T, B-LT, and B-LTA conformance levels
-Add RFC3161 timestamps, DSS/LTV validation data, and archival timestamps when provided by the signer
-
-### React Native integration
-
-Use a small native API surface designed for modern React Native apps.
-
-Built as a New Architecture-only Nitro Module
-Uses a C++ core on iOS and Kotlin bindings on Android
-Provides separate `react-native-pdf-editor` and `react-native-pdf-editor/signing` entry points
-Keeps signing types out of apps that only edit PDFs
 
 ---
 
-## Platform support
+## Packages
 
-Android and iOS are at parity. iOS binds Nitro's C++ layer directly to PoDoFo's core; Android currently binds Kotlin to the already-published `podofo-android` JNI wrapper, which exposes a narrower surface.
+| Package                                                               | Framework    | Native packaging         | Docs                                                                   |
+| --------------------------------------------------------------------- | ------------ | ------------------------ | ---------------------------------------------------------------------- |
+| [`@doko/react-native-pdf-editor`](./packages/react-native-pdf-editor) | React Native | CocoaPods (iOS) + Gradle | [Read React Native docs](./packages/react-native-pdf-editor/README.md) |
+| [`nitro-ui-pdf-editor`](./packages/nitro-ui-pdf-editor)               | NitroUI      | SwiftPM (iOS) + Gradle   | [Read NitroUI docs](./packages/nitro-ui-pdf-editor/README.md)          |
 
-| Feature                                              | Android   | iOS       |
-| ---------------------------------------------------- | --------- | --------- |
-| Document create/open/save, page add/remove           | Full      | Full      |
-| Page rotate/resize/reorder, merge/split              | Full      | Full      |
-| Painter (text/images/shapes), annotations            | Full      | Full      |
-| Custom/embedded TTF fonts (from a file path)         | Full      | Full      |
-| Custom/embedded TTF fonts (from an in-memory buffer) | Full      | Full      |
-| AcroForm fields (text box, checkbox)                 | Full      | Full      |
-| Radio/combo/list-box/signature fields, flattening    | Not bound | Not bound |
-| Encryption                                           | Full      | Full      |
-| Signing (B-B/B-T/B-LT/B-LTA)                         | Full      | Full      |
-| Page rendering, text extraction                      | Full      | Full      |
-
-`PdfSigningSessionOptions.rootCertificate` is supported on both platforms when using PoDoFo 0.0.12 or newer.
+Both packages expose identical main and `/signing` entry points, backed by shared TypeScript core logic in [`packages/pdf-editor-core`](./packages/pdf-editor-core) (private, synced into each package on build/pack so each package publishes standalone).
 
 ---
 
-## Requirements
+## Shared Capabilities
 
-|              | Minimum                                                                                               |
-| ------------ | ----------------------------------------------------------------------------------------------------- |
-| React Native | 0.79+ with the **New Architecture enabled** ([Nitro Modules](https://nitro.margelo.com/) requirement) |
-| iOS          | 15.1+                                                                                                 |
-| Android      | `minSdkVersion` 26                                                                                    |
-
----
-
-## Installation
-
-```sh
-npm install @doko/react-native-pdf-editor react-native-nitro-modules
-# or
-yarn add @doko/react-native-pdf-editor react-native-nitro-modules
-# or
-pnpm add @doko/react-native-pdf-editor react-native-nitro-modules
-```
-
-> `react-native-nitro-modules` is required as this library relies on [Nitro Modules](https://nitro.margelo.com/).
-
-If your app's `minSdkVersion` is below 26, raise it (e.g. via `expo-build-properties`'s `android.minSdkVersion` in an Expo-managed app) - PoDoFo's own Android manifest requires it, and the manifest merger will fail otherwise.
+- **Document editing:** Create, open (with optional password), save, add/remove/rotate/resize/reorder pages, merge, split, and insert pages across PDFs.
+- **Page painting:** Draw text with Standard 14 or embedded custom TTF/OTF fonts (file path or in-memory buffer), PNG/JPEG images, vector shapes, RGB colors, and save/restore graphics state.
+- **Annotations & AcroForm:** Create/inspect highlight, free-text, stamp, ink, and link annotations; read/edit text box and checkbox form fields.
+- **Encryption:** AES-256 user/owner password protection with granular permission flags.
+- **Rendering & text extraction:** Render pages to zero-copy RGBA8888 `ArrayBuffer` bitmaps (`PdfRenderer.renderPageToBitmap`), encode to PNG/JPEG, and extract/regex-filter page text.
+- **Signer-agnostic PAdES signing:** Plug in any key source (YubiKey, HSM, cloud KMS, Apple Security.framework, Android Keystore, or dev keys) via the `Signer` interface for PAdES B-B, B-T, B-LT, and B-LTA with optional visible text or image stamps.
 
 ---
 
-## Quick start
+## Platform Parity
 
-```ts
-import { PdfDocument, PdfRenderer } from '@doko/react-native-pdf-editor';
+iOS binds Nitro's C++ layer directly to PoDoFo's core (`PoDoFo.xcframework`); Android binds Kotlin to [`podofo-android`](https://mvnrepository.com/artifact/io.github.doko-demo-doa/podofo-android).
 
-const doc = PdfDocument.create();
-// or open an existing file: const doc = await PdfDocument.open('/path/to/existing.pdf');
-// (pass a password as a second argument if it's encrypted)
-const page = doc.createPage(612, 792);
-
-const painter = page.createPainter();
-const font = doc.getStandard14Font('Helvetica');
-// or embed your own: const font = doc.loadFont('/path/to/font.ttf');
-painter.setFont(font, 24);
-painter.drawText('Hello from react-native-pdf-editor!', 50, 700);
-painter.finishDrawing();
-
-await doc.save('/path/to/output.pdf');
-
-const bitmap = await PdfRenderer.renderPageToBitmap({
-  path: '/path/to/output.pdf',
-  pageIndex: 0,
-});
-// bitmap.data is a zero-copy ArrayBuffer, RGBA8888, bitmap.width x bitmap.height
-```
-
-Signing lives on its own entry point:
-
-```ts
-import { signPdf, createSigner } from '@doko/react-native-pdf-editor/signing';
-
-const signer = createSigner({
-  keyAlgorithm: 'RSA',
-  certificateChain: [/* base64 DER, leaf-first */],
-  rawSign: async (payloadBase64, algorithm) => {
-    // back this with whatever holds the private key: an in-memory dev key
-    // via react-native-quick-crypto, a PKCS#11 C_Sign, YubiKit PIV, an HSM,
-    // GoTrust, a cloud KMS, ... - see the Signer interface for the shape.
-    return mySign(payloadBase64, algorithm);
-  },
-});
-
-await signPdf(signer, {
-  inputPath: '/path/to/output.pdf',
-  outputPath: '/path/to/signed.pdf',
-  conformanceLevel: 'B-B',
-});
-```
-
-More usage (forms, annotations, encryption, rendering, text extraction, PAdES B-T/B-LT/B-LTA) is demonstrated in the [`apps/example-rn/`](apps/example-rn/) app.
+| Feature                                             | Android   | iOS       |
+| --------------------------------------------------- | --------- | --------- |
+| Document create/open/save, page add/remove          | Full      | Full      |
+| Page rotate/resize/reorder, merge/split             | Full      | Full      |
+| Painter (text/images/shapes), annotations           | Full      | Full      |
+| Custom/embedded TTF fonts (path & in-memory buffer) | Full      | Full      |
+| AcroForm fields (text box, checkbox)                | Full      | Full      |
+| Radio/combo/list-box/signature fields, flattening   | Not bound | Not bound |
+| Encryption (AES-256)                                | Full      | Full      |
+| Signing (PAdES B-B/B-T/B-LT/B-LTA + visible stamps) | Full      | Full      |
+| Page rendering, text extraction                     | Full      | Full      |
 
 ---
 
-## Example app
+## Example Apps
 
-A runnable example app is included in [`apps/example-rn/`](./apps/example-rn) (Expo, exercises document creation, painting, saving, rendering, and text extraction end to end).
+- **[`apps/example-rn`](./apps/example-rn)** — Expo / React Native example exercising creation, painting, forms, annotations, encryption, rendering, text extraction, and signing (including YubiKey PIV).
+- **[`apps/example-nitro-ui`](./apps/example-nitro-ui)** — NitroUI example featuring native PDF picking, horizontal recycling thumbnail previews, page rotation, PencilKit signature capture, and on-device EC P-256 PAdES-B-B signing.
 
 ```sh
 pnpm install
-pnpm example start
+
+# React Native (Expo) example
+pnpm --filter example-rn start
+
+# NitroUI example
+pnpm --filter example-nitro-ui start
 ```
 
-Then press `a` for Android or `i` for iOS.
+---
+
+## Monorepo Layout
+
+```text
+packages/
+  pdf-editor-core/            # Private shared TypeScript core (synced into each package)
+  react-native-pdf-editor/    # @doko/react-native-pdf-editor (React Native, Nitro v0)
+  nitro-ui-pdf-editor/        # nitro-ui-pdf-editor (NitroUI, Nitro v1 + SwiftPM)
+apps/
+  example-rn/                 # Expo / React Native example app
+  example-nitro-ui/           # NitroUI example app
+```
 
 ---
 
@@ -230,7 +100,3 @@ Then press `a` for Android or `i` for iOS.
 ## License
 
 MIT
-
----
-
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)

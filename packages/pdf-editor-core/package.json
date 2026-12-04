@@ -1,13 +1,13 @@
 {
   "name": "nitro-pdf-editor-core",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Shared framework-agnostic TypeScript core for react-native-pdf-editor and nitro-ui-pdf-editor.",
   "license": "MIT",
   "author": "Quan Pham <phamvanquan@live.com> (https://github.com/Doko-Demo-Doa/)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Doko-Demo-Doa/react-native-pdf-editor.git",
+    "url": "git+https://github.com/Doko-Demo-Doa/nitro-pdf-editor.git",
     "directory": "packages/pdf-editor-core"
   },
   "files": [

@@ -39,9 +39,6 @@ jobs:
       - name: Build package
         run: pnpm build
 
-      - name: Copy README for publish
-        run: cp README.md packages/react-native-pdf-editor/README.md
-
       - name: Publish to npm
         working-directory: packages/react-native-pdf-editor
         run: |
