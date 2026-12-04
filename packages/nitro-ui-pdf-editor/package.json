@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-pdf-editor",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "NitroUI PDF editor, powered by PoDoFo with PAdES signing support.",
   "keywords": [
     "android",
@@ -8,15 +8,15 @@
     "nitro-ui",
     "pdf"
   ],
-  "homepage": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor#readme",
+  "homepage": "https://github.com/Doko-Demo-Doa/nitro-pdf-editor#readme",
   "bugs": {
-    "url": "https://github.com/Doko-Demo-Doa/react-native-pdf-editor/issues"
+    "url": "https://github.com/Doko-Demo-Doa/nitro-pdf-editor/issues"
   },
   "license": "MIT",
   "author": "Quan Pham <phamvanquan@live.com> (https://github.com/Doko-Demo-Doa/)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Doko-Demo-Doa/react-native-pdf-editor.git",
+    "url": "git+https://github.com/Doko-Demo-Doa/nitro-pdf-editor.git",
     "directory": "packages/nitro-ui-pdf-editor"
   },
   "files": [

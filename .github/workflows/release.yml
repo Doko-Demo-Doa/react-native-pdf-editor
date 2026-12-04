@@ -11,7 +11,7 @@ concurrency:
 
 permissions:
   contents: write
-  id-token: write # Required for OIDC
+  id-token: write # Required for npm Trusted Publishing (OIDC) + provenance
 
 jobs:
   publish:
@@ -23,6 +23,16 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+
+      - name: Verify tag matches package versions
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          RN_VERSION="$(node -p "require('./packages/react-native-pdf-editor/package.json').version")"
+          NITRO_VERSION="$(node -p "require('./packages/nitro-ui-pdf-editor/package.json').version")"
+          if [ "$TAG_VERSION" != "$RN_VERSION" ] || [ "$TAG_VERSION" != "$NITRO_VERSION" ]; then
+            echo "Tag ($TAG_VERSION) must match react-native-pdf-editor ($RN_VERSION) and nitro-ui-pdf-editor ($NITRO_VERSION)"
+            exit 1
+          fi
 
       - name: Lint files
         run: pnpm lint
@@ -36,21 +46,44 @@ jobs:
       - name: Run unit tests
         run: pnpm exec turbo run test -- --maxWorkers=2
 
-      - name: Build package
+      - name: Build packages
         run: pnpm build
 
-      - name: Copy README for publish
-        run: cp README.md packages/react-native-pdf-editor/README.md
-
-      - name: Publish to npm
+      - name: Publish @doko/react-native-pdf-editor to npm (Trusted Publishing)
         working-directory: packages/react-native-pdf-editor
         run: |
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-          pnpm stage publish --no-git-checks
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TARBALL="$(pnpm pack | tail -n 1)"
+          VERSION="$(node -p "require('./package.json').version")"
+          DIST_TAG="latest"
+          if [[ "$VERSION" == *-* ]]; then
+            PRERELEASE="${VERSION#*-}"
+            DIST_TAG="${PRERELEASE%%.*}"
+          fi
+          npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          rm -f "$TARBALL"
+
+      - name: Publish nitro-ui-pdf-editor to npm (Trusted Publishing)
+        working-directory: packages/nitro-ui-pdf-editor
+        run: |
+          TARBALL="$(pnpm pack | tail -n 1)"
+          VERSION="$(node -p "require('./package.json').version")"
+          DIST_TAG="latest"
+          if [[ "$VERSION" == *-* ]]; then
+            PRERELEASE="${VERSION#*-}"
+            DIST_TAG="${PRERELEASE%%.*}"
+          fi
+          npm publish "$TARBALL" --provenance --access public --tag "$DIST_TAG"
+          rm -f "$TARBALL"
 
       - name: Create GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --generate-notes
+        run: |
+          PRERELEASE_FLAG=""
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            $PRERELEASE_FLAG
