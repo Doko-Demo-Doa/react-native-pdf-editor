@@ -54,27 +54,81 @@ If your app's `minSdkVersion` is below 26, raise it (e.g. via `expo-build-proper
 
 ## Quick start
 
+### Create a PDF and draw content
+
 ```ts
-import { PdfDocument, PdfRenderer } from '@doko/react-native-pdf-editor';
+import { PdfDocument } from '@doko/react-native-pdf-editor';
 
 const doc = PdfDocument.create();
-// or open an existing file: const doc = await PdfDocument.open('/path/to/existing.pdf');
-const page = doc.createPage(612, 792);
+const page = doc.createPage(612, 792); // US Letter in points
 
 const painter = page.createPainter();
-const font = doc.getStandard14Font('Helvetica');
-// or embed your own: const font = doc.loadFont('/path/to/font.ttf');
-painter.setFont(font, 24);
-painter.drawText('Hello from @doko/react-native-pdf-editor!', 50, 700);
+const font = doc.getStandard14Font('HelveticaBold');
+// or embed a custom font: const font = doc.loadFont('/path/to/font.ttf');
+painter.setNonStrokingColorRGB(0.15, 0.39, 0.92);
+painter.drawRectangle(48, 690, 516, 56, true);
+painter.setNonStrokingColorRGB(1, 1, 1);
+painter.setFont(font, 22);
+painter.drawText('Hello from @doko/react-native-pdf-editor!', 64, 710);
 painter.finishDrawing();
 
 await doc.save('/path/to/output.pdf');
+```
 
+### Open, rotate, and merge PDFs
+
+```ts
+import { PdfDocument } from '@doko/react-native-pdf-editor';
+
+// Open an existing file (pass a password as the second argument if encrypted)
+const doc = await PdfDocument.open('/path/to/input.pdf');
+
+// Rotate page 0 by 90 degrees
+const page0 = doc.getPage(0);
+page0.setRotation((page0.getRotation() + 90) % 360);
+
+// Append all pages from another PDF
+const appendix = await PdfDocument.open('/path/to/appendix.pdf');
+doc.appendPagesFrom(appendix);
+
+await doc.save('/path/to/merged.pdf');
+```
+
+### Render pages & extract text
+
+```ts
+import { PdfDocument, PdfRenderer } from '@doko/react-native-pdf-editor';
+
+// Render page 0 to a zero-copy RGBA8888 ArrayBuffer bitmap
 const bitmap = await PdfRenderer.renderPageToBitmap({
   path: '/path/to/output.pdf',
   pageIndex: 0,
+  scale: 1.5,
 });
-// bitmap.data is a zero-copy ArrayBuffer, RGBA8888, bitmap.width x bitmap.height
+
+// Encode the bitmap to PNG or JPEG on disk
+await PdfRenderer.writeBitmapToImage(bitmap, {
+  outputPath: '/path/to/page0.png',
+  format: 'png',
+});
+
+// Extract searchable text from page 0
+const doc = await PdfDocument.open('/path/to/output.pdf');
+const entries = doc.getPage(0).extractText();
+```
+
+### Encrypt a PDF (AES-256)
+
+```ts
+const doc = await PdfDocument.open('/path/to/output.pdf');
+doc.setEncrypted('user-pass', 'owner-pass', {
+  print: true,
+  copy: false,
+  edit: false,
+});
+await doc.save('/path/to/protected.pdf');
+
+const encrypted = await PdfDocument.isEncrypted('/path/to/protected.pdf'); // true
 ```
 
 ### PAdES signing

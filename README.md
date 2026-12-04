@@ -29,6 +29,81 @@ Both packages expose identical main and `/signing` entry points, backed by share
 
 ---
 
+## Quick Start
+
+### 1. Install
+
+**React Native:**
+
+```sh
+pnpm add @doko/react-native-pdf-editor react-native-nitro-modules
+```
+
+**NitroUI:**
+
+```sh
+pnpm add nitro-ui-pdf-editor
+pnpm exec nitro-ui prepare
+```
+
+### 2. Create, edit, and render a PDF
+
+Replace `@doko/react-native-pdf-editor` with `nitro-ui-pdf-editor` if you're using NitroUI — the API is identical.
+
+```ts
+import { PdfDocument, PdfRenderer } from '@doko/react-native-pdf-editor';
+
+// 1. Create a PDF and draw on a page
+const doc = PdfDocument.create();
+const page = doc.createPage(612, 792); // US Letter (points)
+const painter = page.createPainter();
+painter.setFont(doc.getStandard14Font('HelveticaBold'), 24);
+painter.drawText('Hello from nitro-pdf-editor!', 48, 720);
+painter.finishDrawing();
+await doc.save('/path/to/hello.pdf');
+
+// 2. Open an existing PDF, rotate page 0, and extract text
+const existing = await PdfDocument.open('/path/to/hello.pdf');
+const firstPage = existing.getPage(0);
+firstPage.setRotation(90);
+const textEntries = firstPage.extractText();
+await existing.save('/path/to/rotated.pdf');
+
+// 3. Render page 0 to a zero-copy RGBA8888 bitmap
+const bitmap = await PdfRenderer.renderPageToBitmap({
+  path: '/path/to/rotated.pdf',
+  pageIndex: 0,
+  scale: 1.5,
+});
+```
+
+### 3. Sign a PDF (PAdES)
+
+```ts
+import { signPdf, type Signer } from '@doko/react-native-pdf-editor/signing';
+// or: import { signPdf, type Signer } from 'nitro-ui-pdf-editor/signing';
+
+const signer: Signer = {
+  getCertificateChain: async () => [/* base64 DER end-entity cert, ...chain */],
+  sign: async (digestBase64, algorithm) =>
+    mySignDigest(digestBase64, algorithm),
+};
+
+await signPdf(signer, {
+  inputPath: '/path/to/hello.pdf',
+  outputPath: '/path/to/signed.pdf',
+  conformanceLevel: 'B-B',
+  hashAlgorithm: 'SHA256',
+});
+```
+
+See the package READMEs for full guides:
+
+- [`@doko/react-native-pdf-editor` Quick Start](./packages/react-native-pdf-editor/README.md#quick-start)
+- [`nitro-ui-pdf-editor` Quick Start](./packages/nitro-ui-pdf-editor/README.md#quick-start)
+
+---
+
 ## Shared Capabilities
 
 - **Document editing:** Create, open (with optional password), save, add/remove/rotate/resize/reorder pages, merge, split, and insert pages across PDFs.
