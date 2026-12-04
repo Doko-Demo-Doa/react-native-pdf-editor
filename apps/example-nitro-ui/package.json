@@ -5,7 +5,7 @@
   "scripts": {
     "prepare:native": "nitro-ui prepare",
     "start": "nitro-ui start",
-    "ios": "nitro-ui ios",
+    "ios": "nitro-ui ios --device E7970CE1-E679-4B96-95D0-6A3F7D9CF306",
     "android": "nitro-ui android",
     "build:ios": "xcodebuild ONLY_ACTIVE_ARCH=YES -project ios/NitroUI.xcodeproj -scheme NitroUI -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build -quiet",
     "build:android": "cd android && ./gradlew assembleDebug -Dorg.gradle.jvmargs=-Xmx4g",

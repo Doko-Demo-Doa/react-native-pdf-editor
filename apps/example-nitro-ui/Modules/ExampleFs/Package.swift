@@ -60,6 +60,12 @@ let package = Package(
           "-Xfrontend", "-clang-header-expose-module",
           "-Xfrontend", "NitroModules=NitroModules-Swift.h",
         ]),
+      ],
+      linkerSettings: [
+        .linkedFramework("Security"),
+        .linkedFramework("UniformTypeIdentifiers"),
+        .linkedFramework("UIKit", .when(platforms: [.iOS])),
+        .linkedFramework("PencilKit", .when(platforms: [.iOS])),
       ]
     ),
     .target(

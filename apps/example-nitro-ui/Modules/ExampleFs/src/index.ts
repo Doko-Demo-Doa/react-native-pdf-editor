@@ -1,1 +1,1 @@
-export { ExampleFs } from './ExampleFs.nitro';
+export { ExampleFs, type PickedPdf } from './ExampleFs.nitro';
