@@ -1,0 +1,18 @@
+# Build artifacts & caches
+.build/
+.swiftpm/
+.turbo/
+ios/build/
+ios/Frameworks/
+android/build/
+android/.gradle/
+android/.cxx/
+android/local.properties
+
+# Tests & local artifacts
+**/__tests__/
+**/__fixtures__/
+**/__mocks__/
+coverage/
+*.tgz
+.DS_Store

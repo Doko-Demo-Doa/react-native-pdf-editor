@@ -1,44 +1,22 @@
-# package.json's "files" allowlist is the actual source of truth for what gets
-# published - this is a backstop in case that list is ever loosened, and for
-# tools that don't honor "files" (e.g. a raw `npm pack` outside this repo's
-# publish flow).
-
-# Config not needed at runtime
-tsconfig.json
-tsconfig.build.json
-babel.config.js
-vitest.config.mts
-
-# Tests
-__tests__/
-__fixtures__/
-__mocks__/
-*.test.ts
-*.test.tsx
-coverage/
-
-# Native build artifacts
+# Build artifacts & caches
+.build/
+.swiftpm/
+.turbo/
+ios/build/
+ios/Frameworks/
 android/build/
 android/.gradle/
+android/.cxx/
 android/gradle/
 android/gradlew
 android/gradlew.bat
 android/local.properties
-ios/build/
-ios/Pods/
-# Downloaded prebuilt xcframework (fetched by PdfEditor.podspec's
-# prepare_command at pod-install time) - large, and consumers fetch their own
-# copy, so it must never end up inside the published tarball.
-ios/Frameworks/
-cpp/build/
-*.xcuserstate
-*.xcworkspace/xcuserdata/
 
-# Editor/OS junk
+# Tests & local artifacts
+**/__tests__/
+**/__fixtures__/
+**/__mocks__/
+coverage/
+vitest.config.mts
+*.tgz
 .DS_Store
-.idea/
-*.log
-
-# Env/secrets
-.env
-.env.*
