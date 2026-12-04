@@ -11,7 +11,7 @@ This project is a monorepo managed using [pnpm workspaces](https://pnpm.io/works
 - The library package in `packages/react-native-pdf-editor/`.
 - An example app in `apps/example-rn/`.
 
-To get started with the project, make sure you have the correct version of [Node.js](https://nodejs.org/) installed. See the [`.nvmrc`](./.nvmrc) file for the version used in this project.
+To get started with the project, make sure you have the latest LTS version of [Node.js](https://nodejs.org/) installed.
 
 Run `pnpm install` in the root directory to install the required dependencies for each package:
 
