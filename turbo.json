@@ -9,16 +9,31 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
-      "outputs": ["lib/**", "nitrogen/**"]
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../packages/pdf-editor-core/src/**",
+        "!lib/**",
+        "!coverage/**"
+      ],
+      "outputs": ["lib/**", "nitrogen/**", "src/core/**"]
     },
     "typecheck": {
       "dependsOn": ["^nitrogen", "nitrogen"],
-      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../packages/pdf-editor-core/src/**",
+        "!lib/**",
+        "!coverage/**"
+      ],
       "outputs": []
     },
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "!lib/**", "!coverage/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../packages/pdf-editor-core/src/**",
+        "!lib/**",
+        "!coverage/**"
+      ],
       "outputs": ["coverage/**"]
     },
     "clean": {

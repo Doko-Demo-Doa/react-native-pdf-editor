@@ -1,7 +1,6 @@
-import { createPdfDocumentApi } from 'nitro-pdf-editor-core';
-
 import type { PdfDocument as PdfDocumentInstance } from './specs/PdfDocument.nitro';
 
+import { createPdfDocumentApi } from './core';
 import { PdfEditorFactory } from './PdfEditorFactory';
 
 export type {

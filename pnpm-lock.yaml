@@ -459,9 +459,6 @@ importers:
       nitro-core:
         specifier: 'catalog:'
         version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-      nitro-pdf-editor-core:
-        specifier: workspace:*
-        version: link:../pdf-editor-core
     devDependencies:
       del-cli:
         specifier: ^8.0.1
@@ -486,10 +483,6 @@ importers:
         version: 7.0.2
 
   packages/react-native-pdf-editor:
-    dependencies:
-      nitro-pdf-editor-core:
-        specifier: workspace:*
-        version: link:../pdf-editor-core
     devDependencies:
       '@types/react':
         specifier: 'catalog:'

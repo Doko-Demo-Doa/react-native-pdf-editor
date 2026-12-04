@@ -48,14 +48,16 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "clean": "del-cli nitrogen",
+    "clean": "del-cli nitrogen src/core",
+    "sync:core": "node ../../scripts/sync-core.mjs .",
     "nitrogen": "nitrogen",
-    "build": "nitrogen",
-    "typecheck": "tsc --noEmit"
+    "prepare": "pnpm run sync:core",
+    "prepack": "pnpm run sync:core && nitrogen",
+    "build": "pnpm run sync:core && nitrogen",
+    "typecheck": "pnpm run sync:core && tsc --noEmit"
   },
   "dependencies": {
-    "nitro-core": "catalog:",
-    "nitro-pdf-editor-core": "workspace:*"
+    "nitro-core": "catalog:"
   },
   "devDependencies": {
     "del-cli": "^8.0.1",

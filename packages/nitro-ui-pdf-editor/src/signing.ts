@@ -1,5 +1,4 @@
-import { createSignPdf } from 'nitro-pdf-editor-core/signing';
-
+import { createSignPdf } from './core/signing';
 import { PdfEditorFactory } from './PdfEditorFactory';
 
 /**
@@ -13,12 +12,12 @@ export type {
   SignPdfOptions,
   Signer,
   ValidationData,
-} from 'nitro-pdf-editor-core/signing';
+} from './core/signing';
 export {
   createSigner,
   DIGEST_ALGORITHM_OIDS,
   RSA_PKCS1_DIGEST_INFO_PREFIX_HEX,
-} from 'nitro-pdf-editor-core/signing';
+} from './core/signing';
 
 export const signPdf = createSignPdf(PdfEditorFactory);
 

@@ -88,3 +88,6 @@ coverage/
 # SwiftPM
 .build/
 .swiftpm/
+
+# Synced core sources (copied from packages/pdf-editor-core/src on build/prepare/prepack)
+packages/*/src/core/

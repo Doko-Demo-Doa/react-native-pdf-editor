@@ -1,5 +1,4 @@
-import { createPdfRendererApi } from 'nitro-pdf-editor-core';
-
+import { createPdfRendererApi } from './core';
 import { PdfEditorFactory } from './PdfEditorFactory';
 
 export type {

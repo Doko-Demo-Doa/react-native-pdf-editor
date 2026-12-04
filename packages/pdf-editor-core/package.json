@@ -1,6 +1,7 @@
 {
   "name": "nitro-pdf-editor-core",
   "version": "0.7.0",
+  "private": true,
   "description": "Shared framework-agnostic TypeScript core for react-native-pdf-editor and nitro-ui-pdf-editor.",
   "license": "MIT",
   "author": "Quan Pham <phamvanquan@live.com> (https://github.com/Doko-Demo-Doa/)",
@@ -29,14 +30,8 @@
     },
     "./package.json": "./package.json"
   },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "scripts": {
     "clean": "del-cli lib",
-    "build": "bob build",
-    "prepare": "bob build",
     "typecheck": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {

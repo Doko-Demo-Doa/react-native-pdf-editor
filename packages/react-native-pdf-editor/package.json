@@ -60,16 +60,15 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "clean": "del-cli lib nitrogen",
-    "build": "bob build",
-    "prepare": "bob build",
+    "clean": "del-cli lib nitrogen src/core",
+    "sync:core": "node ../../scripts/sync-core.mjs .",
+    "build": "pnpm run sync:core && bob build",
+    "prepare": "pnpm run sync:core && bob build",
+    "prepack": "pnpm run sync:core && bob build",
     "nitrogen": "nitrogen",
-    "typecheck": "tsc -p tsconfig.build.json",
+    "typecheck": "pnpm run sync:core && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:watch": "vitest"
-  },
-  "dependencies": {
-    "nitro-pdf-editor-core": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",
