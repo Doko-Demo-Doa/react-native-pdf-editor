@@ -45,9 +45,6 @@ jobs:
       - name: Build package
         run: pnpm --filter nitro-ui-pdf-editor build
 
-      - name: Copy README for publish
-        run: cp README.md packages/nitro-ui-pdf-editor/README.md
-
       - name: Pack and publish to npm (Trusted Publishing)
         working-directory: packages/nitro-ui-pdf-editor
         run: |
